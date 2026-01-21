@@ -1,0 +1,66 @@
+<nz-layout *ngIf="loaded">
+  <nz-header>
+    <a externalLink="https://tuilian.com/#/" href="https://tuilian.com/#/" target="_blank" class="logo">互道推链</a>
+    <div style="flex: 1 1 0%"></div>
+    <div class="user-menu">
+      <a nz-dropdown [nzDropdownMenu]="menu" nzPlacement="bottomLeft">
+        <nz-avatar nzSize="large" nzIcon="user"></nz-avatar>
+        <span>{{ user.username }}</span>
+      </a>
+      <nz-dropdown-menu #menu="nzDropdownMenu">
+        <ul nz-menu>
+          <li nz-menu-item (click)="logout()">
+            <span nz-icon nzType="logout" nzTheme="outline"></span>
+            <span>退出登录</span>
+          </li>
+        </ul>
+      </nz-dropdown-menu>
+    </div>
+  </nz-header>
+  <nz-content class="outer-content">
+    <nz-layout class="inner-layout">
+      <nz-sider nzTheme="light">
+        <ul nz-menu nzMode="inline" class="sider-menu">
+          <li nz-menu-item>
+            <span nz-icon nzType="dashboard"></span>
+            <span><a [routerLink]="['/', 'dashboard']">数据概览 </a></span>
+          </li>
+          <li nz-menu-group nzTitle="系统管理"></li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'configurations']">系统配置</a></span>
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="user"></span>
+            <span><a [routerLink]="['/', 'users']">用户管理</a></span>
+          </li>
+          <li nz-menu-group nzTitle="短链管理"></li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'packages']">套餐管理</a></span>
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'domains']">域名管理</a></span>
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'urls']">链接管理</a></span>
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'templates']">模板管理</a></span>
+          </li>
+          <li nz-menu-item>
+            <span nz-icon nzType="database"></span>
+            <span><a [routerLink]="['/', 'orders']">订单列表</a></span>
+          </li>
+        </ul>
+      </nz-sider>
+      <nz-content class="inner-content">
+        <router-outlet></router-outlet>
+      </nz-content>
+    </nz-layout>
+    <nz-footer>Created by 北京互道科技 @2023. All rights reserved.</nz-footer>
+  </nz-content>
+</nz-layout>

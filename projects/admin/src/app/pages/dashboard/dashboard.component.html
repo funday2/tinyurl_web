@@ -1,0 +1,36 @@
+<ng-container *ngIf="loaded">
+  <div>
+    <nz-table nzTemplateMode nzSize="small" nzBordered>
+      <thead>
+        <tr>
+          <th></th>
+          <th>注册用户</th>
+          <th>链接访问用户</th>
+          <th>短链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>总计</td>
+          <td>{{ stats.total_regist_users }}</td>
+          <td>{{ stats.total.users }}</td>
+          <td>{{ stats.total.tinyurls }}</td>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <td>今日新增</td>
+          <td>{{ stats.today_regist_users }}</td>
+          <td>{{ stats.today.users }}</td>
+          <td>{{ stats.today.tinyurls }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+  <nz-card>
+    <div echarts [options]="dailyUsers"></div>
+  </nz-card>
+  <nz-card>
+    <div echarts [options]="dailyUrls"></div>
+  </nz-card>
+</ng-container>

@@ -1,0 +1,66 @@
+<ng-container *ngIf="loaded">
+  <ng-container *ngIf="!havePermision('privateDomain')">
+    <nz-alert nzType="error" nzMessage="套餐权限不足" nzDescription="您当前购买的套餐不具有使用自有域名的权限." nzShowIcon></nz-alert>
+  </ng-container>
+  <nz-card nzTitle="域名列表" [nzExtra]="extraTemplate">
+    <ng-template #extraTemplate>
+      <nz-space>
+        <button *nzSpaceItem nz-button nzType="primary" (click)="newDomain(null)" [disabled]="!havePermision('privateDomain')">
+          <span nz-icon nzType="plus" nzTheme="outline"></span>
+          新建域名
+        </button>
+      </nz-space>
+    </ng-template>
+    <nz-table #domainsTable nzBordered nzFrontPagination="true" nzSize="small" [nzData]="domains" [nzLoading]="loading">
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>域名</th>
+          <th>归属</th>
+          <th>类型</th>
+          <th>跳转地址</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let domain of domainsTable.data;">
+          <td>{{ domain.did }}</td>
+          <td>{{ domain.domain }}</td>
+          <td>{{ domain.owner }}</td>
+          <td>
+            <ng-container *ngIf="isSystemType(domain)">系统通用</ng-container>
+            <ng-container *ngIf="isCustomType(domain)">客户自用</ng-container>
+          </td>
+          <td>{{ domain.redirection }}</td>
+          <td>
+            <nz-space nzSize="middle">
+              <ng-container *ngIf="!isSystemType(domain)">
+                <a *nzSpaceItem (click)="newDomain(domain)"><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+                <a *nzSpaceItem (click)="checkDomain(domain)">检测</a>
+              </ng-container>
+              <ng-container *ngIf="isSystemType(domain)">
+                <a *nzSpaceItem disabled><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+                <a *nzSpaceItem disabled>检测</a>
+              </ng-container>
+              <ng-container *ngIf="isCustomType(domain)">
+                <ng-container *ngIf="domain.status === 1">
+                  <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="disableDomainTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="disableDomain(domain)">
+                    <span nz-icon nzType="close-circle" nzTheme="outline"></span>
+                  </a>
+                </ng-container>
+                <ng-container *ngIf="domain.status === 2">
+                  <a *nzSpaceItem (click)="enableDomain(domain)">
+                    <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+                  </a>
+                </ng-container>
+                <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteDomainTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteDomain(domain)">
+                  <span nz-icon nzType="delete" nzTheme="outline"></span>
+                </a>
+              </ng-container>
+            </nz-space>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</ng-container>

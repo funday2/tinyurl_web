@@ -1,0 +1,39 @@
+<form nz-form [formGroup]="subLinkForm">
+  <nz-form-item nzGutter="[0, 0]">
+    <nz-form-control [nzOffset]="4" [nzSpan]="18">
+      <nz-table nzFrontPagination="false" nzSize="small">
+        <ng-container formArrayName='links'>
+          <ng-container *ngFor="let row of links.controls; let i = index" [formGroupName]="i">
+            <tr>
+              <td>
+                <div class="percentage-input">
+                  <nz-form-control [nzErrorTip]="urlErrorTpl">
+                    <input type="number" nz-input id="weight{{i}}" formControlName="weight">
+                    <span class="percentage-icon">%</span>
+                  </nz-form-control>
+                </div>
+              </td>
+              <td>
+                <nz-form-control [nzErrorTip]="urlErrorTpl">
+                  <input type="text" nz-input id="url{{i}}" class="url-input" placeholder="链接地址" formControlName="url">
+                </nz-form-control>
+              </td>
+              <td>
+                <button nzType="primary" nz-button (click)="removeWeightLink(i)">删除</button>
+              </td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </nz-table>
+    </nz-form-control>
+  </nz-form-item>
+  <ng-template #urlErrorTpl let-control>
+    <ng-container *ngIf="control.hasError('required')">请输入源地址</ng-container>
+    <ng-container *ngIf="control.hasError('invalid')">请输入有效的源地址</ng-container>
+  </ng-template>
+  <nz-form-item nzGutter="[8, 0]">
+    <nz-form-control [nzOffset]="4">
+      <button nzType="primary" nz-button (click)="addWeightLink()">添加比例链接</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

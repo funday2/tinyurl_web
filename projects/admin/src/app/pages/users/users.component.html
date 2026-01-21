@@ -1,0 +1,116 @@
+<nz-card>
+  <table>
+    <tr>
+      <td>
+        <nz-form-label>是否忽略体验会员</nz-form-label>
+      </td>
+      <td>
+        <nz-form-control [nzSpan]="18">
+          <nz-input-group>
+            <nz-select class="group-select" [(ngModel)]="filter.ignore_experience" (ngModelChange)="onIgnoreExperienceSelect($event)" >
+              <nz-option nzLabel="否" [nzValue]="false"></nz-option>
+              <nz-option nzLabel="是" [nzValue]="true"></nz-option>
+            </nz-select>
+          </nz-input-group>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-select [nzSize]="'default'" class="search-user-type-select" [(ngModel)]="filter.keyword_type">
+          <!-- (ngModelChange)="onSearchUserTypeSelect($event)" -->
+          <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+          <nz-option nzLabel="用户名" [nzValue]="1"></nz-option>
+          <nz-option nzLabel="用户ID" [nzValue]="2"></nz-option>
+          <nz-option nzLabel="邮箱" [nzValue]="3"></nz-option>
+          <nz-option nzLabel="手机号" [nzValue]="4"></nz-option>
+        </nz-select>
+      </td>
+      <td>
+        <nz-form-control>
+          <nz-input-group [nzAddOnBefore]="searchUserKeywordTemplate">
+            <ng-template #searchUserKeywordTemplate>
+              <input nz-input [nzSize]="'default'" class="search-user-keyword" [(ngModel)]="filter.keyword" minlength="1" maxlength="32" type="text"/>
+            </ng-template>
+          </nz-input-group>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="searchUser()">搜索</button>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="refresh()">重置刷新</button>
+        </nz-form-control>
+      </td>
+    </tr>
+  </table>
+  <nz-table #usersTable nzBordered nzFrontPagination="false" nzSize="small" [nzData]="users" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="filter.limit"
+  [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]" 
+  (nzPageSizeChange)="pageSizeChanged($event)" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th (click)="sort('uid')">编号
+          <i *ngIf="isSortBy('uid')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('username')">用户名
+          <i *ngIf="isSortBy('username')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('created_at')">注册时间
+          <i *ngIf="isSortBy('created_at')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('register_ip')">注册IP
+          <i *ngIf="isSortBy('register_ip')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('email')">电子邮箱
+          <i *ngIf="isSortBy('email')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('mobile')">手机号码
+          <i *ngIf="isSortBy('mobile')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('package_id')">短链套餐
+          <i *ngIf="isSortBy('package_id')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th (click)="sort('expired')">套餐期限
+          <i *ngIf="isSortBy('expired')" [ngClass]="getSortClass()"></i>
+        </th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of usersTable.data;">
+        <td>{{ user.uid }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.created_at | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+        <td>{{ user.register_ip }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.mobile }}</td>
+        <td>{{ getUserPackageName(user) }}</td>
+        <td><span [ngClass]="getUserPackageWarnExpiredRawClass(user)" [nzTooltipTitle]="showUserPackageWarnExpiredComment(user)" nzTooltipPlacement="top" nz-tooltip>{{ getUserPackageExpired(user)|date:'yyyy-MM-dd HH:mm:ss' }}</span></td>
+        <td>
+          <nz-space nzSize="middle">
+            <a *nzSpaceItem (click)="updateUserPassword(user)" [nzTooltipTitle]="showEditUserComment(user)" nzTooltipPlacement="top" nz-tooltip><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+            <ng-container *ngIf="user.uid > 1">
+              <a *nzSpaceItem (click)="setUserPurchase(user)" [nzTooltipTitle]="showEditUserPackageComment(user)" nzTooltipPlacement="top" nz-tooltip><span nz-icon nzType="shopping" nzTheme="outline"></span></a>
+            </ng-container>
+            <ng-container *ngIf="user.uid > 1 && user.status === 1">
+              <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="LT_TIPS_DISABLE_USER" nzPopconfirmPlacement="bottom" (nzOnConfirm)="disableUser(user)" [nzTooltipTitle]="showDisableUserComment(user)" nzTooltipPlacement="top" nz-tooltip>
+                  <span nz-icon nzType="close-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            <ng-container *ngIf="user.uid > 1 && user.status === 2">
+              <a *nzSpaceItem (click)="enableUser(user)" [nzTooltipTitle]="showEnableUserComment(user)" nzTooltipPlacement="top" nz-tooltip>
+                  <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            <ng-container *ngIf="user.uid > 1">
+              <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteUserTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUser(user)">
+                <span nz-icon nzType="delete" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

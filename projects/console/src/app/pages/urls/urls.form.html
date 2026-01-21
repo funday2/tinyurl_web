@@ -1,0 +1,64 @@
+<ng-container *ngIf="loaded">
+  <form nz-form [formGroup]="urlsForm">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4">分组</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-radio-group nzButtonStyle="solid" formControlName="group">
+          <label nz-radio-button [nzValue]="g.value" *ngFor="let g of groups">{{ g.label }}</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+    <ng-container *ngIf="permission.customLink">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="4">所属域名</nz-form-label>
+        <nz-form-control [nzSpan]="18">
+          <nz-select formControlName="domain">
+            <nz-option nzLabel="系统随机" [nzValue]="0"></nz-option>
+            <nz-option *ngFor="let d of domains" [nzLabel]="d.domain" [nzValue]="d.did"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </ng-container>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired>源链接</nz-form-label>
+      <nz-form-control [nzSpan]="18" nzExtra="请输入完整的链接地址, 例如: https://www.exmaple.com, 每行一个">
+        <nz-textarea-count>
+          <textarea nz-input formControlName="urls" rows="12"></textarea>
+        </nz-textarea-count>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="wechat_prompt_browser_enable">
+          微信提示浏览器打开
+        </label>
+        <label nz-checkbox formControlName="qq_prompt_browser_enable">
+          QQ提示浏览器打开
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="analysis">
+          统计分析
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzOffset]="4">
+        <nz-upload [nzAccept]="fileExtensions" [nzFileType]="fileTypes" [nzBeforeUpload]="extractFileContent">
+          <button nz-button>
+            <span nz-icon nzType="upload"></span>
+            从文件加载
+          </button>
+          <span nz-typography nzType="warning"><span nz-icon nzType="warning" nzTheme="outline"></span>目前仅支持txt/csv文件; 文件中每行一个原始url.</span>
+        </nz-upload>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzOffset]="4">
+        <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveUrls()">保存</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</ng-container>

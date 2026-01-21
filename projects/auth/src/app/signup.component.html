@@ -1,0 +1,73 @@
+<auth-layout>
+  <h2>用户注册</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="doRegister()">
+    <nz-form-item>
+      <nz-form-control>
+        <nz-alert *ngIf="errorMsg.length > 0" nzType="error" [nzMessage]="errorMsg" nzShowIcon></nz-alert>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="usernameErrorTpl">
+        <nz-input-group nzPrefixIcon="user" nzSize="large">
+          <input nz-input type="text" formControlName="username" id="username" placeholder="用户名" minlength="4" maxlength="24" />
+        </nz-input-group>
+        <ng-template #usernameErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请填写用户名</ng-container>
+          <ng-container *ngIf="control.hasError('minlength')">请填写正确的用户名</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="passwordErrorTpl">
+        <nz-input-group nzPrefixIcon="lock" nzSize="large">
+          <input nz-input type="password" formControlName="password" id="password" placeholder="密码" minlength="6" maxlength="32" />
+        </nz-input-group>
+        <ng-template #passwordErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请填写密码</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="emailErrorTpl">
+        <nz-input-group nzPrefixIcon="mail" nzSize="large">
+          <input nz-input type="text" formControlName="email" id="email" placeholder="电子邮箱" minlength="6" maxlength="64" />
+        </nz-input-group>
+        <ng-template #emailErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('email')">请填写正确的电子邮箱</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="mobileErrorTpl">
+        <nz-input-group nzPrefixIcon="mobile" nzSize="large">
+          <input nz-input type="text" formControlName="mobile" id="mobile" minlength="11" maxlength="11" placeholder="手机号码">
+        </nz-input-group>
+        <ng-template #mobileErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('invalid')">请填写正确的手机号码</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item nz-row>
+      <nz-form-control [nzErrorTip]="agreeErrorTpl">
+        <label nz-checkbox formControlName="agree">
+          <span>我已阅读并同意</span>
+        </label>
+        <a href="https://www.kancloud.cn/dwz_biz/tuilian_com/3198606" target="_blank">注册协议</a>
+        <ng-template #agreeErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请阅读并勾选</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <div nz-row>
+      <button nz-button nzType="primary" nzSize="large" class="register-form-button">注册</button>
+    </div>
+    <nz-form-item nz-row>
+      <nz-form-control style="text-align: center;">
+        <label>
+          <span>已注册? </span>
+        </label>
+        <a [routerLink]="['/', 'signin']" externalLink="https://dwz.tuilian.com/#/signin">请登录</a>.
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</auth-layout>

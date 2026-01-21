@@ -1,0 +1,48 @@
+<nz-table #ordersTable nzBordered nzFrontPagination="false" nzSize="small" [nzData]="orders" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" (nzPageIndexChange)="pageIndexChanged($event)">
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>创建时间</th>
+      <th>套餐类型</th>
+      <th>订单金额</th>
+      <th>订单状态</th>
+      <th>支付方式</th>
+      <th>订单号</th>
+      <th>付款时间</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let order of ordersTable.data;">
+      <td>{{ order.oid }}</td>
+      <td>{{ order.created | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+      <td>{{ order.package.pname }} - {{ order.duration }}月</td>
+      <td>{{ (order.price) | number : '1.2-2' }}</td>
+      <td>
+        <ng-container [ngSwitch]="order.status">
+          <ng-container *ngSwitchDefault><span nz-typography nzType="warning">待支付</span></ng-container>
+          <ng-container *ngSwitchCase="1"><span nz-typography nzType="warning">待支付</span></ng-container>
+          <ng-container *ngSwitchCase="2"><span nz-typography nzType="success">已支付</span></ng-container>
+          <ng-container *ngSwitchCase="4"><span nz-typography nzDisabled>已过期</span></ng-container>
+          <ng-container *ngSwitchCase="8"><span nz-typography nzDisabled>支付失败</span></ng-container>
+        </ng-container>
+      </td>
+      <td>
+        <ng-container [ngSwitch]="order.method">
+          <ng-container *ngSwitchDefault></ng-container>
+          <ng-container *ngSwitchCase="1"><span nz-icon nzType="alipay" nzTheme="outline"></span></ng-container>
+          <ng-container *ngSwitchCase="2"><span nz-icon nzType="wechat" nzTheme="outline"></span></ng-container>
+        </ng-container>
+      </td>
+      <td>{{ order.external_order_no }}</td>
+      <td>{{ order.updated | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+      <td>
+        <nz-space nzSize="middle">
+          <ng-container *ngIf="order.data?.PayUrl">
+            <a *nzSpaceItem (click)="pay(order)" nz-tooltip nzTooltipTitle="继续支付"><span nz-icon nzType="pay-circle" nzTheme="outline"></span></a>
+          </ng-container>
+        </nz-space>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

@@ -1,0 +1,49 @@
+<nz-card nzTitle="套餐列表" [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate>
+    <button nz-button nzType="primary" (click)="newPackage(null)">
+      <span nz-icon nzType="plus" nzTheme="outline"></span>
+      新建
+    </button>
+  </ng-template>
+  <nz-table #pkgsTable nzBordered nzFrontPagination="false" nzSize="small" [nzData]="pkgs" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th>名称</th>
+        <th>级别</th>
+        <th>价格</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let pkg of pkgsTable.data;">
+        <td>{{ pkg.pid }}</td>
+        <td>{{ pkg.pname }}</td>
+        <td>{{ pkg.level }}</td>
+        <td>
+          <ng-container *ngIf="pkg && pkg.prices && pkg.prices.length > 0">
+            <p *ngFor="let price of pkg.prices" class="price">
+              <span>￥&nbsp;{{ price.current | number : '1.2-2' }}</span>
+              <span>/{{ price.duration }}月</span>
+            </p>
+          </ng-container>
+          <ng-container *ngIf="pkg && pkg.prices && pkg.prices.length <= 0">
+            <span>免费</span>
+        </ng-container>
+        </td>
+        <td>
+          <nz-space nzSize="middle">
+            <a *nzSpaceItem (click)="newPackage(pkg)">
+              <span nz-icon nzType="edit" nzTheme="outline"></span>
+            </a>
+            <!-- <ng-container *ngIf="user.uid > 1">
+              <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteUserTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUser(user)">
+                <span nz-icon nzType="delete" nzTheme="outline"></span>
+              </a>
+            </ng-container> -->
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

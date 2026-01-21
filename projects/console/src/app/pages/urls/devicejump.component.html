@@ -1,0 +1,49 @@
+<form nz-form [formGroup]="subLinkForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4" nzRequired>通用链接</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl" nzExtra="请输入完整的链接地址, 例如: https://www.exmaple.com">
+      <nz-textarea-count [nzMaxCharacterCount]="512">
+        <textarea nz-input formControlName="url" rows="3"></textarea>
+      </nz-textarea-count>
+    </nz-form-control>
+  </nz-form-item >
+  <ng-template #urlErrorTpl let-control>
+    <ng-container *ngIf="control.hasError('required')">请输入通用源地址</ng-container>
+    <ng-container *ngIf="control.hasError('invalid')">请输入有效的源地址</ng-container>
+  </ng-template>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">PC</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl">
+      <input nz-input name="PC" formControlName="pc" minlength="12" maxlength="512" type="text">
+    </nz-form-control>
+  </nz-form-item >
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">Android</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl">
+      <input nz-input name="Android" formControlName="android" minlength="12" maxlength="512" type="text">
+    </nz-form-control>
+  </nz-form-item >
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">iPhone</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl">
+      <input nz-input name="iPhone" formControlName="iphone" minlength="12" maxlength="512" type="text">
+    </nz-form-control>
+  </nz-form-item >
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">Mac</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl">
+      <input nz-input name="Mac" formControlName="mac" minlength="12" maxlength="512" type="text">
+    </nz-form-control>
+  </nz-form-item >
+  
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">iPad</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl">
+      <input nz-input name="iPad" formControlName="ipad" minlength="12" maxlength="512" type="text">
+    </nz-form-control>
+  </nz-form-item >
+</form>

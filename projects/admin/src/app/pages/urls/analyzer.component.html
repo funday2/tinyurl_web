@@ -1,0 +1,21 @@
+<nz-card [nzTitle]="titleTemplate">
+  <ng-template #titleTemplate>
+    <h2>{{ url.description }}</h2>
+    <p>
+      <ng-container [ngSwitch]="url.type">
+        <ng-container *ngSwitchCase="1"><a href="{{ url.origin.url }}" target="_blank">{{ url.origin.url }}</a></ng-container>
+        <ng-container *ngSwitchDefault></ng-container>
+      </ng-container>
+    </p>
+  </ng-template>
+  <nz-card-tab>
+    <nz-tabset [(nzSelectedIndex)]="index">
+      <nz-tab nzTitle="数据图表"></nz-tab>
+      <nz-tab nzTitle="访问记录"></nz-tab>
+    </nz-tabset>
+  </nz-card-tab>
+  <ng-container [ngSwitch]="index">
+    <ng-container *ngSwitchCase="1"><url-metrics [url]="url"></url-metrics></ng-container>
+    <ng-container *ngSwitchCase="0"><url-stats [url]="url"></url-stats></ng-container>
+  </ng-container>
+</nz-card>

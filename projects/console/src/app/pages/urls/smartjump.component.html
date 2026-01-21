@@ -1,0 +1,67 @@
+<form nz-form [formGroup]="linkForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4" nzRequired>跳转规则</nz-form-label>
+    <nz-form-control [nzSpan]="18">
+      <nz-radio-group nzButtonStyle="solid" formControlName="sub_type">
+        <label nz-radio-button [nzValue]="t.value" *ngFor="let t of sub_types">{{ t.label }}</label>
+      </nz-radio-group>
+    </nz-form-control>
+  </nz-form-item>
+
+  <ng-container [ngSwitch]="linkForm.value.sub_type">
+    <ng-container *ngSwitchCase="1">
+      <ng-container *ngIf="isDeviceJump(origin); else noDevice">
+        <url-devicejump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-devicejump-form>
+      </ng-container>
+      <ng-template #noDevice>
+        <url-devicejump-form [parentForm]="linkForm"></url-devicejump-form>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="2">
+      <ng-container *ngIf="isWeightJump(origin); else noWeight">
+        <url-weightjump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-weightjump-form>
+      </ng-container>
+      <ng-template #noWeight>
+        <url-weightjump-form [parentForm]="linkForm"></url-weightjump-form>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="4">
+      <ng-container *ngIf="isTimeJump(origin); else noTime">
+        <url-timejump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-timejump-form>
+      </ng-container>
+      <ng-template #noTime>
+        <url-timejump-form [parentForm]="linkForm"></url-timejump-form>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="8">
+      <ng-container *ngIf="isRegionJump(origin); else noRegion">
+        <url-regionjump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-regionjump-form>
+      </ng-container>
+      <ng-template #noRegion>
+        <url-regionjump-form [parentForm]="linkForm"></url-regionjump-form>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="16">
+      <ng-container *ngIf="isBurnReadJump(origin); else noBurnRead">
+        <url-burnreadjump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-burnreadjump-form>
+      </ng-container>
+      <ng-template #noBurnRead>
+        <url-burnreadjump-form [parentForm]="linkForm"></url-burnreadjump-form>
+      </ng-template>
+    </ng-container>
+
+    <ng-container *ngSwitchCase="32">
+      <ng-container *ngIf="isPasswordJump(origin); else noPassword">
+        <url-passwordjump-form [parentForm]="linkForm" [smart_links]="origin?.smart_links"></url-passwordjump-form>
+      </ng-container>
+      <ng-template #noPassword>
+        <url-passwordjump-form [parentForm]="linkForm"></url-passwordjump-form>
+      </ng-template>
+    </ng-container>
+
+  </ng-container>
+</form>

@@ -1,0 +1,27 @@
+<nz-table #metricsTable [nzData]="metrics" nzFrontPagination="false" nzSize="small" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize"
+  [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]" 
+  (nzPageSizeChange)="pageSizeChanged($event)" (nzPageIndexChange)="pageIndexChanged($event)">
+  <thead>
+    <tr>
+      <th>访问时间</th>
+      <th>访问IP</th>
+      <th>地区</th>
+      <th>设备信息</th>
+      <th>访客类型</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let metric of metricsTable.data">
+      <td>{{ metric.created_at | date:'yyyy-MM-dd HH:mm' }}</td>
+      <td>{{ metric.ip }}</td>
+      <td>{{ metric.city }}</td>
+      <td>{{ metric.device }}</td>
+      <td>
+        <ng-container [ngSwitch]="metric.new_comer">
+          <ng-container *ngSwitchCase="true">新访客</ng-container>
+          <ng-container *ngSwitchCase="false">老访客</ng-container>
+        </ng-container>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

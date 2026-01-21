@@ -1,0 +1,23 @@
+<form nz-form [formGroup]="packageForm">
+  <nz-form-item>
+    <nz-form-label nzSpan="6" nzFor="package" nzRequired>套餐</nz-form-label>
+    <nz-form-control nzSpan="14">
+      <nz-select formControlName="package">
+        <nz-option *ngFor="let package of packages" [nzLabel]="package.pname" [nzValue]="package.pid"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label nzSpan="6" nzFor="duration" nzRequired>有效期</nz-form-label>
+    <nz-form-control nzSpan="14">
+      <nz-input-number-group nzAddOnAfter="月" nzExtra="0 表示撤销分配的套餐">
+        <nz-input-number formControlName="duration" [nzStep]="1" [nzMax]="12" [nzMin]="0"></nz-input-number>
+      </nz-input-number-group>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item nz-row>
+    <nz-form-control [nzSpan]="14" [nzOffset]="6">
+      <button nz-button nzType="primary" (click)="save()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

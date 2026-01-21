@@ -1,0 +1,44 @@
+section {
+  min-width: 1260px;
+}
+
+.banner {
+  padding: 150px 360px 0;
+  height: 524px;
+  background: transparent url(../assets/banner-statistic.svg) center no-repeat;
+  border-bottom: var(--main-border-color) 1px solid;
+
+  .title {
+    h2 {
+      font-size: 54px;
+      line-height: 70px;
+      color: #000;
+      width: 100%;
+
+      span {
+        color: #3863d2;
+      }
+    }
+
+    p {
+      width: 500px;
+      font-size: 20px;
+      line-height: 32px;
+      color: var(--main-text-color);
+    }
+  }
+}
+
+.statistic {
+  padding: 100px 281px;
+}
+
+@media (max-width: 1366px) {
+  .banner {
+    padding: 150px 160px 0;
+  }
+
+  .statistic {
+    padding: 100px 181px;
+  }
+}

@@ -1,0 +1,48 @@
+<form nz-form [formGroup]="subLinkForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4" nzRequired>通用链接</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl" nzExtra="请输入完整的链接地址, 例如: https://www.exmaple.com">
+      <nz-textarea-count [nzMaxCharacterCount]="512">
+        <textarea nz-input formControlName="url" rows="3"></textarea>
+      </nz-textarea-count>
+    </nz-form-control>
+  </nz-form-item >
+  <ng-template #urlErrorTpl let-control>
+    <ng-container *ngIf="control.hasError('required')">请输入源地址</ng-container>
+    <ng-container *ngIf="control.hasError('invalid')">请输入有效的源地址</ng-container>
+    <ng-container *ngIf="control.hasError('endTimeInvalid')">结束时间不能早于开始时间</ng-container>
+  </ng-template>
+  <nz-form-item nzGutter="[0, 0]">
+    <nz-form-control [nzOffset]="4" [nzSpan]="18">
+      <nz-table nzFrontPagination="false" nzSize="small">
+        <ng-container formArrayName="links">
+          <ng-container *ngFor="let timeLinkGroup of links.controls; let i = index" [formGroupName]="i">
+            <tr>
+              <td>
+                <input type="time" nz-input id="begin{{i}}" formControlName="begin">
+              </td>
+              <td>
+                <nz-form-control [nzErrorTip]="urlErrorTpl">
+                  <input type="time" nz-input id="end{{i}}" formControlName="end">
+                </nz-form-control>
+              </td>
+              <td>
+                <nz-form-control [nzErrorTip]="urlErrorTpl">
+                  <input type="text" nz-input class="url-input" id="url{{i}}" formControlName="url">
+                </nz-form-control>
+              </td>
+              <td>
+                <button nzType="primary" nz-button (click)="removeTimeLink(i)">删除</button>
+              </td>
+            </tr>
+          </ng-container>
+        </ng-container >
+      </nz-table>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item nzGutter="[0, 0]">
+    <nz-form-control [nzOffset]="4">
+      <button nzType="primary" nz-button (click)="addTimeLink()">添加时间链接</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

@@ -1,0 +1,176 @@
+<nz-card nzTitle="链接列表" [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate>
+    <nz-space>
+      <button *nzSpaceItem nz-button nzType="primary" nzDanger  nz-popconfirm [nzPopconfirmTitle]="deleteUrlTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUrls()" [disabled]="selectedUrls.size === 0" [nzLoading]="deleting">
+        <span nz-icon nzType="delete" nzTheme="outline"></span>
+        删除链接
+      </button>
+      <button *nzSpaceItem nz-button nzType="default" (click)="bulkUrl()">
+        <span nz-icon nzType="plus-circle" nzTheme="outline"></span>
+        批量创建
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="newUrl(null)">
+        <span nz-icon nzType="plus" nzTheme="outline"></span>
+        新建链接
+      </button>
+      <button *nzSpaceItem nz-button nzType="primary" (click)="exportURL()">
+        <span nz-icon nzType="export" nzTheme="outline"></span>
+        导出链接
+      </button>
+    </nz-space>
+  </ng-template>
+  <div style="margin: 0 0 1.5rem 0;">
+    <nz-radio-group nzButtonStyle="solid" [(ngModel)]="currentGroup" (ngModelChange)="groupIndexChange()">
+      <label nz-radio-button [nzValue]="g.value" *ngFor="let g of groups">{{ g.label }}</label>
+    </nz-radio-group>
+  </div>
+  <!-- begin search -->
+  <table>
+    <tr>
+      <td>
+        <nz-form-control>
+            <nz-select [nzSize]="'default'" class="search-type-select" [(ngModel)]="searchType">
+              <!-- (ngModelChange)="onSearchUserTypeSelect($event)" -->
+              <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+              <nz-option nzLabel="域名ID" [nzValue]="2"></nz-option>
+              <nz-option nzLabel="路径" [nzValue]="3"></nz-option>
+            </nz-select>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <nz-input-group [nzAddOnBefore]="searchKeywordTemplate">
+            <ng-template #searchKeywordTemplate>
+              <input nz-input [nzSize]="'default'" class="search-keyword" [(ngModel)]="searchKeyword" minlength="1" maxlength="32" type="text"/>
+            </ng-template>
+          </nz-input-group>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-label>状态</nz-form-label>
+      </td>
+      <td>
+        <nz-form-control [nzSpan]="18">
+          <nz-select class="group-select" [(ngModel)]="currentStatus">
+            <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+            <nz-option nzLabel="可用" [nzValue]="1"></nz-option>
+            <nz-option nzLabel="禁用" [nzValue]="2"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="search()">搜索</button>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="refresh()">重置刷新</button>
+        </nz-form-control>
+      </td>
+    </tr>
+  </table>
+  <!-- end search -->
+  <nz-table #urlsTable nzFrontPagination="false" nzSize="small" [nzData]="urls" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize"
+  [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]" 
+  (nzPageSizeChange)="pageSizeChanged($event)" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th [nzChecked]="allChecked" [nzIndeterminate]="indeterminate" (nzCheckedChange)="onAllChecked($event)"></th>
+        <th>分组</th>
+        <th>链接信息</th>
+        <th>链接网址</th>
+        <th></th>
+        <th></th>
+        <th>访问次数</th>
+        <th>访问人数</th>
+        <th>IP数</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let url of urlsTable.data;">
+        <td [nzChecked]="selectedUrls.has(url.rid)" (nzCheckedChange)="onItemChecked(url.rid, $event)"></td>
+        <td>{{ url.groupName }}</td>
+        <td>
+          <p>{{ url.description }}</p>
+          <p>{{ url.created | date:'yyyy-MM-dd HH:mm:ss' }}</p>
+        </td>
+        <td>
+          <p>
+            <a href="{{ url.url }}" target="_blank">{{ url.url }}</a>
+          </p>
+          <p class="origin">
+            <ng-container *ngIf="isNormalUrl(url)">
+              <a href="{{ url.origin.url }}" target="_blank"><span nz-typography nzEllipsis [nzContent]="url.origin.url"></span></a>
+            </ng-container>
+          </p>
+        </td>
+        <td>
+          <a>
+            <span nz-icon nzType="qrcode" nzTheme="outline" nz-popover nzPopoverTrigger="click" nzPopoverTitle="扫码访问链接" nzPopoverPlacement="bottom" [nzPopoverContent]="qrcodeTemplate"></span>
+          </a>
+          <ng-template #qrcodeTemplate>
+            <div class="qrcode">
+              <div id="download">
+                <nz-qrcode nzValue="{{ url.url }}"></nz-qrcode>
+                <a #download></a>
+              </div>
+              <div>
+                <button nz-button nzType="primary" (click)="downloadQRcode(url)">
+                  <span nz-icon nzType="download"></span>下载二维码
+                </button>
+              </div>
+            </div>
+          </ng-template>
+        </td>
+        <td>
+          <p>今日</p>
+          <p>累计</p>
+        </td>
+        <td>
+          <p>{{ url.stats.today.pv }}</p>
+          <p>{{ url.stats.total.pv }}</p>
+        </td>
+        <td>
+          <p>{{ url.stats.today.uv }}</p>
+          <p>{{ url.stats.total.uv }}</p>
+        </td>
+        <td>
+          <p>{{ url.stats.today.ip }}</p>
+          <p>{{ url.stats.total.ip }}</p>
+        </td>
+        <td>
+          <nz-space nzSize="middle">
+            <ng-container [ngSwitch]="url.status">
+              <ng-container *ngSwitchCase="1">
+                <ng-container *ngIf="permission.editLink">
+                  <a *nzSpaceItem (click)="newUrl(url)"><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+                </ng-container>
+                <ng-container *ngIf="!permission.editLink">
+                  <a *nzSpaceItem disabled><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+                </ng-container>
+                <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteUrlTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUrl(url)">
+                  <span nz-icon nzType="delete" nzTheme="outline"></span>
+                </a>
+                <ng-container *ngIf="url.analysis">
+                  <a *nzSpaceItem (click)="analyze(url)"><span nz-icon nzType="area-chart" nzTheme="outline"></span></a>
+                </ng-container>
+                <ng-container *ngIf="!url.analysis">
+                  <a *nzSpaceItem disabled><span nz-icon nzType="area-chart" nzTheme="outline"></span></a>
+                </ng-container>
+              </ng-container>
+              <ng-container *ngSwitchDefault>
+                <a *nzSpaceItem disabled><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+                <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteUrlTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUrl(url)">
+                  <span nz-icon nzType="delete" nzTheme="outline"></span>
+                </a>
+                <a *nzSpaceItem disabled ><span nz-icon nzType="area-chart" nzTheme="outline"></span></a>
+              </ng-container>
+            </ng-container>
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

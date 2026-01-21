@@ -1,0 +1,270 @@
+a {
+  color: var(--main-text-color);
+  text-decoration: none !important;
+}
+
+header {
+  min-width: 1260px;
+  max-width: 1920px;
+  border: var(--main-border-color) 1px solid;
+
+  .main {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+
+    .logo {
+      width: 210px;
+      height: 60px;
+      margin: 10px 40px;
+      background: url(../assets/logo.svg) no-repeat center;
+      background-size: 100%;
+      text-indent: -500%;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: row;
+      list-style: none;
+      border: 0 none;
+
+      li {
+        height: 80px;
+        line-height: 80px;
+        vertical-align: middle;
+        flex: auto;
+        padding: 0 20px;
+        margin: 0;
+
+        a {
+          font-size: 1.14rem;
+        }
+      }
+    }
+
+    .nav {
+      margin: 0;
+
+      li.ant-menu-item-selected {
+        background-color: transparent;
+        border-bottom: 3px var(--main-link-color) solid;
+
+        a {
+          color: var(--main-link-color);
+        }
+      }
+    }
+
+    .subnav {
+      margin: 0 0 0 auto;
+
+      li.ant-menu-item-selected {
+        background-color: var(--main-link-color);
+
+        a {
+          color: #FFF;
+        }
+      }
+    }
+
+    .menu-btn {
+      display: none;
+    }
+  }
+}
+
+content {
+  min-width: 1260px;
+  max-width: 1920px;
+
+  .advertise {
+    height: 420px;
+    background: #3863d2 url(../assets/bg-ad.svg) center repeat;
+    padding: 110px 0 0;
+    text-align: center;
+
+    h2 {
+      color: #FFF;
+      font-size: 48px;
+      line-height: 60px;
+      text-align: center;
+    }
+
+    h3 {
+      color: #FFF;
+      font-size: 24px;
+      line-height: 32px;
+      text-align: center;
+    }
+
+    a {
+      color: #3c6ff5;
+      display: block;
+      width: 140px;
+      height: 54px;
+      background: #ffffff;
+      border-radius: 8px;
+      margin: 0 auto;
+      padding: 19px 0;
+
+      span {
+        font-size: 16px;
+        line-height: 16px;
+        font-weight: 500;
+      }
+
+      img {
+        width: 15px;
+        vertical-align: text-top;
+        margin: 0 0 0 4px;
+      }
+
+      &:hover {
+        background: #f3f6fc;
+
+        img {
+          margin: 0 0 0 6px;
+        }
+      }
+    }
+  }
+}
+
+footer {
+  min-width: 1260px;
+  max-width: 1920px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    margin: 80px 0 0;
+    width: 1200px;
+
+    dt {
+      color: rgba(26, 26, 26, 1);
+      line-height: 36px;
+    }
+
+    dl {
+      line-height: 36px;
+      text-align: center;
+    }
+
+    a.logo {
+      display: block;
+      width: 190px;
+      height: 48px;
+      background: url(../assets/logo-grey.svg) no-repeat center;
+      text-indent: -500%;
+    }
+
+    a:hover {
+      color: var(--main-link-color);
+    }
+  }
+
+  .copyright {
+    padding: 60px 0;
+    width: 100%;
+    border-top: var(--main-border-color) 1px solid;
+
+    p {
+      line-height: 28px;
+      text-align: center;
+    }
+
+    a:hover {
+      color: var(--main-link-color);
+    }
+  }
+}
+
+@media only screen and (max-width: 595px) {
+  header {
+    min-width: max-content;
+
+    .main {
+      .logo {
+        width: 155px;
+        height: 50px;
+        margin: 2px 16px;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .subnav {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+        margin-left: auto;
+        margin-right: 16px;
+        line-height: 50px;
+        font-size: 24px;
+
+        span {
+          vertical-align: middle;
+        }
+      }
+    }
+  }
+
+  content {
+    min-width: max-content;
+
+    .advertise {
+      height: 320px;
+      padding: 40px 16px;
+
+      h2 {
+        font-size: 32px;
+        text-align: left;
+      }
+
+      h3 {
+        font-size: 24px;
+        text-align: left;
+      }
+
+      a {
+        margin: 0;
+      }
+    }
+  }
+
+  footer {
+    min-width: max-content;
+
+    .nav {
+      flex-direction: column;
+      width: 100%;
+      padding: 16px;
+      margin: 50px 0 0;
+
+      dl {
+        text-align: left;
+      }
+
+      dt {
+        font-weight: 500;
+      }
+
+      dd {
+        display: inline-block;
+        margin: 0 15px 0 0;
+      }
+
+      a.logo {
+        width: 158px;
+        height: 40px;
+        background-size: 158px;
+      }
+    }
+  }
+}

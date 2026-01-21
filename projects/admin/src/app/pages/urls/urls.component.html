@@ -1,0 +1,130 @@
+<nz-card>
+  <!-- begin search -->
+  <table>
+    <tr>
+      <td>
+        <nz-form-control>
+            <nz-select [nzSize]="'default'" class="search-type-select" [(ngModel)]="searchType">
+              <!-- (ngModelChange)="onSearchUserTypeSelect($event)" -->
+              <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+              <nz-option nzLabel="用户ID" [nzValue]="1"></nz-option>
+              <nz-option nzLabel="域名ID" [nzValue]="2"></nz-option>
+              <nz-option nzLabel="路径" [nzValue]="3"></nz-option>
+            </nz-select>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <nz-input-group [nzAddOnBefore]="searchKeywordTemplate">
+            <ng-template #searchKeywordTemplate>
+              <input nz-input [nzSize]="'default'" class="search-keyword" [(ngModel)]="searchKeyword" minlength="1" maxlength="32" type="text"/>
+            </ng-template>
+          </nz-input-group>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-label>状态</nz-form-label>
+      </td>
+      <td>
+        <nz-form-control [nzSpan]="18">
+          <nz-select class="group-select" [(ngModel)]="currentStatus">
+            <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+            <nz-option nzLabel="可用" [nzValue]="1"></nz-option>
+            <nz-option nzLabel="禁用" [nzValue]="2"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="search()">搜索</button>
+        </nz-form-control>
+      </td>
+      <td>
+        <nz-form-control>
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="refresh()">重置刷新</button>
+        </nz-form-control>
+      </td>
+    </tr>
+  </table>
+  <!-- end search -->
+  <nz-table #urlsTable nzBordered class="table-container" nzFrontPagination="false" nzSize="small" [nzData]="urls" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize"
+  [nzShowSizeChanger]="true" [nzPageSizeOptions]="[10, 20, 50, 100]" 
+  (nzPageSizeChange)="pageSizeChanged($event)" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th>创建时间</th>
+        <th>所属用户</th>
+        <th>短链接</th>
+        <th>类型</th>
+        <th>原始链接</th>
+        <th>pv/uv/ip</th>
+        <th>状态</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let url of urlsTable.data;">
+        <td>{{ url.rid }}</td>
+        <td>{{ url.created | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+        <td>{{ url.ownerName }}&nbsp;&nbsp;(ID: {{ url.owner }})</td>
+        <td><a href="{{ url.url }}" target="_blank">{{ url.url }}</a></td>
+        <td>
+          <ng-container [ngSwitch]="url.type">
+            <ng-container *ngSwitchCase="1">普通</ng-container>
+            <ng-container *ngSwitchCase="2">微信小程序</ng-container>
+            <ng-container *ngSwitchCase="4">
+              <ng-container [ngSwitch]="url.origin.sub_type">
+                <ng-container *ngSwitchCase="1">设备跳转</ng-container>
+                <ng-container *ngSwitchCase="2">比例跳转</ng-container>
+                <ng-container *ngSwitchCase="4">时间跳转</ng-container>
+                <ng-container *ngSwitchCase="8">区域跳转</ng-container>
+                <ng-container *ngSwitchCase="16">阅后即焚</ng-container>
+                <ng-container *ngSwitchCase="32">密码短链</ng-container>
+                <ng-container *ngSwitchDefault>智能跳转</ng-container>
+              </ng-container>
+            </ng-container>
+            <ng-container *ngSwitchDefault>普通</ng-container>
+          </ng-container>
+        </td>
+        <td>
+          <p class="origin">
+            <ng-container *ngIf="isNormalUrl(url)">
+              <a href="{{ url.origin.url }}" target="_blank"><span nz-typography nzEllipsis [nzContent]="truncateString(url.origin.url)"></span></a>
+            </ng-container>
+          </p>
+        </td>
+        <td>
+          <p>{{ url.stats.total.pv }}/{{ url.stats.total.uv }}/{{ url.stats.total.ip }}</p>
+        </td>
+        <td>
+          <ng-container [ngSwitch]="url.status">
+            <ng-container *ngSwitchCase="1">正常</ng-container>
+            <ng-container *ngSwitchCase="2">已停用</ng-container>
+            <ng-container *ngSwitchDefault>正常</ng-container>
+          </ng-container>
+        </td>
+        <td>
+          <nz-space nzSize="middle">
+            <ng-container *ngIf="url.status <= 1">
+              <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="disableUrlTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="disableUrl(url)">
+                <span nz-icon nzType="close-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            <ng-container *ngIf="url.status === 2">
+              <a *nzSpaceItem (click)="enableUrl(url)">
+                <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            <ng-container>
+              <a *nzSpaceItem (click)="analyze(url)"><span nz-icon nzType="area-chart" nzTheme="outline"></span></a>
+            </ng-container>
+            <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteUrlTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteUrl(url)">
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </a>
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

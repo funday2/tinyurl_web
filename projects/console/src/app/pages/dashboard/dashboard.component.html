@@ -1,0 +1,146 @@
+<ng-container *ngIf="loaded">
+  <nz-table nzTemplateMode nzBordered="true" nzSize="middle">
+    <tbody>
+      <tr>
+        <td colspan="4">
+          <ng-container *ngIf="dashboard.member_info.expiration >= 0">
+            尊敬的{{ dashboard.member_info.pname }}, 您的套餐将于{{ dashboard.member_info.expiration }}天后的[{{
+            dashboard.member_info.expired | date:'yyyy-MM-dd' }}]到期
+          </ng-container>
+          <ng-container *ngIf="dashboard.member_info.expiration < 0">
+            <span class="expired">尊敬的{{ dashboard.member_info.pname }}, 您的套餐已过期请及时续费。过期时间:{{
+              dashboard.member_info.expired | date:'yyyy-MM-dd' }}</span>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <nz-table nzTemplateMode nzBordered="true" nzSize="middle">
+    <thead>
+      <tr>
+        <th style="width: 25%;"><strong>套餐使用情况</strong></th>
+        <th style="width: 25%;">总计</th>
+        <th style="width: 25%;">已用</th>
+        <th>剩余</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>总可创建短链接数</td>
+        <td>
+          <ng-container [ngSwitch]="dashboard.member_info.quota.urlsTotal">
+            <ng-container *ngSwitchCase="-1"><span>无限</span></ng-container>
+            <ng-container *ngSwitchDefault><span>{{ dashboard.member_info.quota.urlsTotal }}</span></ng-container>
+          </ng-container>
+        </td>
+        <td>{{ dashboard.member_info.usage.urlsTotal }}</td>
+        <td>
+          <ng-container [ngSwitch]="dashboard.member_info.quota.urlsTotal">
+            <ng-container *ngSwitchCase="-1"><span>无限</span></ng-container>
+            <ng-container *ngSwitchDefault><span>{{ dashboard.member_info.quota.urlsTotal - dashboard.member_info.usage.urlsTotal }}</span></ng-container>
+          </ng-container>
+        </td>
+      </tr>
+      <tr>
+        <td>今日可创建短链接数</td>
+        <td>
+          <ng-container [ngSwitch]="dashboard.member_info.quota.urlsDaily">
+            <ng-container *ngSwitchCase="-1"><span>无限</span></ng-container>
+            <ng-container *ngSwitchDefault><span>{{ dashboard.member_info.quota.urlsDaily }}</span></ng-container>
+          </ng-container>
+        </td>
+        <td>{{ dashboard.member_info.usage.urlsDaily }}</td>
+        <td>
+          <ng-container [ngSwitch]="dashboard.member_info.quota.urlsDaily">
+            <ng-container *ngSwitchCase="-1"><span>无限</span></ng-container>
+            <ng-container *ngSwitchDefault><span>{{ dashboard.member_info.quota.urlsDaily - dashboard.member_info.usage.urlsDaily }}</span></ng-container>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+  <nz-table nzTemplateMode nzBordered="true" nzSize="middle">
+    <thead>
+      <tr>
+        <th style="width: 25%;">统计数据</th>
+        <th style="width: 25%;">页面浏览量</th>
+        <th style="width: 25%;">用户访问量</th>
+        <th style="width: 25%;">IP访问量</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>短链接数量: {{ dashboard.total_create_info?.urls }}</td>
+        <td>今日浏览量: {{ dashboard.today_view_info?.pv }}</td>
+        <td>今日访客量: {{ dashboard.today_view_info?.uv }}</td>
+        <td>今日访问量: {{ dashboard.today_view_info?.ip }}</td>
+      </tr>
+      <tr>
+        <td>总访问量: {{ dashboard.total_view_info?.ip }}</td>
+        <td>昨日浏览量: {{ dashboard.yesterday_view_info?.pv }}</td>
+        <td>昨日访客量: {{ dashboard.yesterday_view_info?.uv }}</td>
+        <td>昨日访问量: {{ dashboard.yesterday_view_info?.ip }}</td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <div echarts [options]="daily"></div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="4">
+          <div echarts [options]="region" style="height: 1024px;"></div>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2" style="width: 50%;"><strong>短链接总访问TOP10</strong></td>
+        <td colspan="2"><strong>短链接今日访问TOP10</strong></td>
+      </tr>
+      <tr>
+        <td colspan="2" style="vertical-align: top;">
+          <nz-table *ngIf="dashboard.total_top_list.length > 0" nzTemplateMode nzSize="small" nzBordered="true">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>链接</th>
+                <th>浏览量</th>
+                <th>访客量</th>
+                <th>访问量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of dashboard.total_top_list; let i = index">
+                <td>{{ i+1 }}</td>
+                <td>{{ item.url }}</td>
+                <td>{{ item.pv }}</td>
+                <td>{{ item.uv }}</td>
+                <td>{{ item.iv }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </td>
+        <td colspan="2" style="vertical-align: top;">
+          <nz-table *ngIf="dashboard.today_top_list.length > 0" nzTemplateMode nzSize="small" nzBordered="true">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>链接</th>
+                <th>浏览量</th>
+                <th>访客量</th>
+                <th>访问量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of dashboard.today_top_list; let i = index">
+                <td>{{ i+1 }}</td>
+                <td>{{ item.url }}</td>
+                <td>{{ item.pv }}</td>
+                <td>{{ item.uv }}</td>
+                <td>{{ item.iv }}</td>
+              </tr>
+            </tbody>
+          </nz-table>
+      </td>
+    </tr>
+  </tbody>
+  </nz-table>
+</ng-container>

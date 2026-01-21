@@ -1,0 +1,572 @@
+<ng-container *ngIf="loaded">
+  <ng-container *ngIf="!havePermision('apiAccess')">
+    <nz-alert nzType="error" nzMessage="套餐权限不足" nzDescription="您当前购买的套餐不具有API接入权限." nzShowIcon></nz-alert>
+  </ng-container>
+  <nz-page-header>
+    <nz-page-header-title>API接入</nz-page-header-title>
+    <nz-page-header-content>
+      <nz-descriptions nzSize="small" [nzColumn]="1">
+        <nz-descriptions-item nzTitle="APIKEY" [nzSpan]="1">{{ credential.apikey }}</nz-descriptions-item>
+        <nz-descriptions-item nzTitle="APISECRET" [nzSpan]="1">{{ credential.apisecret }}</nz-descriptions-item>
+      </nz-descriptions>
+    </nz-page-header-content>
+  </nz-page-header>
+  <nz-collapse nzAccordion>
+    <nz-collapse-panel nzHeader="套餐信息查询以及API验证" nzActive="true">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/users/url.purchase</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          GET
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求体" nzSpan="3">
+          无
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```bash
+            curl -k -s -X GET  
+            --header 'Accept: application/json'  
+            --header 'Falcon-AccessKey: {{ credential.apikey }}'  
+            --header 'Falcon-AccessSign: md5({{ credential.apisecret }}{{ currentTimestamp }})'  
+            --header 'Falcon-TS: {{ currentTimestamp }}'  
+            --location 'https://{{ urlHost }}/api/v1.0/users/url.purchase'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="返回实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            如果您没有开通API访问权限, 返回如下:
+            ```json
+            &#123;
+              "error": 2,
+              "message": "无权访问"
+            }
+            ```
+            如果已开通API访问权限, 返回如下:
+            ```json
+            &#123;
+              "error": 0,
+              "purchase": &#123;
+                "name": "企业会员",
+                "quota": &#123;
+                  "jumpsDaily": "Infinity",
+                  "urlsDaily": 20000,
+                  "urlsTotal": 300000,
+                  "urlsTrackable": "Infinity"
+                },
+                "usage": &#123;
+                  "urlsDaily": 0,
+                  "urlsTotal": 7
+                },
+                "permission": &#123;
+                  "bulkCreate": true,
+                  "apiAccess": true,
+                  "customLink": true,
+                  "editLink": true,
+                  "adavnceLink": true,
+                  "qrcodeLink": true,
+                  "miniProgram": true
+                }
+              }
+            }
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel>
+    <nz-collapse-panel nzHeader="创建短链接">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/urls</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          POST
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求体" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```json
+            &#123;
+              "domain": 0,
+              "group": 0,
+              "type": 1,
+              "analysis":true,
+              "origin": &#123;
+                "url": "https://www.example.com"
+              },
+              "description": "测试"
+            }
+            ```
+          </markdown>
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>domain</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 0表示由系统随机指定, 其它可用值由"<a>获取可用域名</a>"接口获得</td>
+              </tr>
+              <tr>
+                <td>group</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 0表示不属于任何分组, 其它可用值由"获取链接分组"接口获得</td>
+              </tr>
+              <tr>
+                <td>type</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 1表示"普通类型", 2表示"微信小程序链接",4表示智能链接</td>
+              </tr>
+              <tr>
+                <td>analysis</td>
+                <td>bool</td>
+                <td><span nz-typography nzType="success">可选</span>, true:表示"开启统计分析", false:表示"关闭统计分析"</td>
+              </tr>
+              <tr>
+                <td>wechat_prompt_browser_enable</td>
+                <td>bool</td>
+                <td><span nz-typography nzType="success">可选</span>, true:表示开启"微信提示浏览器打开", false:表示关闭"微信提示浏览器打开"</td>
+              </tr>
+              <tr>
+                <td>qq_prompt_browser_enable</td>
+                <td>bool</td>
+                <td><span nz-typography nzType="success">可选</span>, true:表示开启"QQ提示浏览器打开", false:表示关闭"QQ提示浏览器打开"</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            创建普通短链接
+            ```bash
+            curl -k -s -X POST  
+            --header 'Accept: application/json' 
+            --header 'Falcon-AccessKey: {{ credential.apikey }}' 
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})' 
+            --header 'Falcon-TS: {{ currentTimestamp }}' 
+            --data '&#123;"domain":0,"group":0,"type":1,"analysis":true,"origin":&#123;
+            "url":"https://www.example.com"},"description":"测试"}' 
+            --location 'https://{{ urlHost }}/api/v1.0/urls'
+            ```
+          </markdown>
+          <markdown ngPreserveWhitespaces>
+            创建小程序链接
+            ```bash
+            curl -k -s -X POST  
+            --header 'Accept: application/json'  
+            --header 'Falcon-AccessKey: {{ credential.apikey }}'  
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})'  
+            --header 'Falcon-TS: {{ currentTimestamp }}'  
+            --data '&#123;"domain":0,"group":0,"type":2,"analysis":true,"origin":&#123;
+            "id":"[小程序AppID]","secret":"[小程序AppSecret]","path":"","query":""},"description":"测试"}'  
+            --location 'https://{{ urlHost }}/api/v1.0/urls'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel>
+    <!-- <nz-collapse-panel nzHeader="批量创建短链接">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/urls.bulk</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          POST
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求体" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```json
+            &#123;
+              "domain": 0,
+              "group": 0,
+              "type": 1,
+              "analysis":true,
+              "urls": [
+                "https://www.example.com",
+                "https://www.example2.com",
+                "https://www.example3.com"
+              ]
+            }
+            ```
+          </markdown>
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>domain</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 0表示由系统随机指定, 其它可用值由"<a>获取可用域名</a>"接口获得</td>
+              </tr>
+              <tr>
+                <td>group</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 0表示不属于任何分组, 其它可用值由"获取链接分组"接口获得</td>
+              </tr>
+              <tr>
+                <td>type</td>
+                <td>正整数</td>
+                <td><span nz-typography nzType="danger">必填</span>, 1表示"普通类型", 2表示"小程序链接"</td>
+              </tr>
+              <tr>
+                <td>analysis</td>
+                <td>bool</td>
+                <td><span nz-typography nzType="danger">选填</span>, true:表示"开启统计分析", false:表示"关闭统计分析"</td>
+              </tr>
+              <tr>
+                <td>urls</td>
+                <td>字符串数组</td>
+                <td><span nz-typography nzType="danger">选填</span>, 批量创建短链接的原链接数组</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            批量创建短链接
+            ```bash
+            curl -k -s -X POST  
+            --header 'Accept: application/json' 
+            --header 'Falcon-AccessKey: {{ credential.apikey }}' 
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})' 
+            --header 'Falcon-TS: {{ currentTimestamp }}' 
+            --data '&#123;"domain":0,"group":0,"type":1,"analysis":true,"urls":["https://www.example.com","https://www.example2.com"],"description":"测试"}' 
+            --location 'https://{{ urlHost }}/api/v1.0/urls.bulk'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel> -->
+    <nz-collapse-panel nzHeader="获取可用域名">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/url.domains</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          GET
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求体" nzSpan="3">
+          无
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```bash
+            curl -k -s -X GET  
+            --header 'Accept: application/json'  
+            --header 'Falcon-AccessKey: {{ credential.apikey }}'  
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})'  
+            --header 'Falcon-TS: {{ currentTimestamp }}'  
+            --location 'https://{{ urlHost }}/api/v1.0/url.domains'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel>
+    <nz-collapse-panel nzHeader="获取链接分组">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/url.groups</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          GET
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求体" nzSpan="3">
+          无
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```bash
+            curl -k -s -X GET  
+            --header 'Accept: application/json'  
+            --header 'Falcon-AccessKey: {{ credential.apikey }}'  
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})'  
+            --header 'Falcon-TS: {{ currentTimestamp }}'  
+            --location 'https://{{ urlHost }}/api/v1.0/url.groups'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel>
+    <nz-collapse-panel nzHeader="短链接列表">
+      <nz-descriptions nzBordered nzSize="middle">
+        <nz-descriptions-item nzTitle="请求路径" nzSpan="3">
+          <a>https://{{ urlHost }}/api/v1.0/urls</a>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求方式" nzSpan="3">
+          GET
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求头" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accept</td>
+                <td>application/json</td>
+                <td><span nz-typography nzType="danger">必填</span>, 请求返回数据格式, 目前仅支持json</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessKey</td>
+                <td>{{ credential.apikey }}</td>
+                <td><span nz-typography nzType="danger">必填</span>,APIKEY,用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-AccessSign</td>
+                <td>md5({{ credential.apisecret }}{{ currentTimestamp }})</td>
+                <td><span nz-typography nzType="danger">必填</span>,md5([APISECRET]+[当前时间的毫秒级时间戳]) 用于API请求授权</td>
+              </tr>
+              <tr>
+                <td>Falcon-TS</td>
+                <td>{{ currentTimestamp }}</td>
+                <td><span nz-typography nzType="danger">必填</span>, 当前时间的毫秒级时间戳,用于API请求授权</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求参数" nzSpan="3">
+          <nz-table nzTemplateMode nzBordered nzSize="small">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>默认值</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>page</td>
+                <td>正整数</td>
+                <td>1</td>
+                <td><span nz-typography nzType="success">可选</span></td>
+              </tr>
+              <tr>
+                <td>limit</td>
+                <td>正整数</td>
+                <td>10</td>
+                <td><span nz-typography nzType="success">可选</span>, 每页请求返回的记录数</td>
+              </tr>
+              <tr>
+                <td>group</td>
+                <td>正整数</td>
+                <td>0</td>
+                <td><span nz-typography nzType="success">可选</span>, 0表示全部, 其他表示返回属于指定分组的短链接, 可用值由"获取链接分组"接口获得</td>
+              </tr>
+              <tr>
+                <td>status</td>
+                <td>状态</td>
+                <td>0</td>
+                <td><span nz-typography nzType="success">可选</span>, 0:表示全部;1:表示可用;2:表示禁用</td>
+              </tr>
+              <tr>
+                <td>keyword_type</td>
+                <td>正整数</td>
+                <td>0</td>
+                <td><span nz-typography nzType="success">可选</span>, 0:表示全部; 2:域名ID,可用值由"获取可用域名"接口获得;3:短链接。</td>
+              </tr>
+              <tr>
+                <td>keyword</td>
+                <td>字符串</td>
+                <td>efgh</td>
+                <td><span nz-typography nzType="success">可选</span>, 查询关键字:可以是短链接字符串或者域名ID。</td>
+              </tr>
+            </tbody>
+          </nz-table>
+        </nz-descriptions-item>
+        <nz-descriptions-item nzTitle="请求实例" nzSpan="3">
+          <markdown ngPreserveWhitespaces>
+            ```bash
+            curl -k -s -X GET  
+            --header 'Accept: application/json'  
+            --header 'Falcon-AccessKey: {{ credential.apikey }}'  
+            --header 'Falcon-AccessSign:  md5({{ credential.apisecret }}{{ currentTimestamp }})'  
+            --header 'Falcon-TS: {{ currentTimestamp }}'  
+            --location 'https://{{ urlHost }}/api/v1.0/urls?page=1&limit=10&group=0&keyword=efgh&keyword_type=3&status=0'
+            ```
+          </markdown>
+        </nz-descriptions-item>
+      </nz-descriptions>
+    </nz-collapse-panel>
+  </nz-collapse>
+</ng-container>

@@ -1,0 +1,52 @@
+<form nz-form [formGroup]="templateForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="name">模板名称</nz-form-label>
+    <nz-form-control [nzSpan]="14" [nzErrorTip]="nameErrorTpl">
+      <input nz-input name="name" formControlName="name" minlength="4" maxlength="32" type="text" id="name">
+      <ng-template #nameErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('required')">请填写模板名称</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item >
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="name">模板类型</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <nz-select formControlName="ttype" [(ngModel)]="curTemplateType">
+        <nz-option nzLabel="普通模版" [nzValue]="1"></nz-option>
+        <nz-option nzLabel="原链接参数模版" [nzValue]="2"></nz-option>
+        <nz-option nzLabel="密码短链模版" [nzValue]="3"></nz-option>
+        <nz-option nzLabel="微信浏览器打开模版" [nzValue]="4"></nz-option>
+        <nz-option nzLabel="QQ浏览器打开模版" [nzValue]="5"></nz-option>
+        <nz-option nzLabel="代理模版" [nzValue]="6"></nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="owner">归属</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <nz-select formControlName="owner" nzAllowClear nzShowSearch nzServerSearch [(ngModel)]="curTemplateOwner" (nzOnSearch)="searchUser($event)">
+        <nz-option nzLabel="系统" [nzValue]="0"></nz-option>
+        <ng-container *ngFor="let u of users">
+          <nz-option *ngIf="!searching" [nzValue]="u.uid" [nzLabel]="u.username"></nz-option>
+        </ng-container>
+        <nz-option *ngIf="searching" nzDisabled nzCustomContent>
+          <span nz-icon nzType="loading" class="loading-icon"></span>
+          加载中...
+        </nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired>模板内容</nz-form-label>
+    <nz-form-control [nzSpan]="14" nzHasFeedback>
+      <nz-textarea-count [nzMaxCharacterCount]="2000">
+        <textarea formControlName="content" nz-input rows="8"></textarea>
+      </nz-textarea-count>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzOffset]="6">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveTemplate()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

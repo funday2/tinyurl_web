@@ -1,0 +1,57 @@
+<div nz-row [nzGutter]="24">
+  <div nz-col [nzSpan]="12">
+    <h4>{{ pkg.pname }}</h4>
+    <nz-table nzTemplateMode nzSize="small">
+      <tbody>
+        <tr>
+          <td>总可创建短链数</td>
+          <td>
+            <ng-container [ngSwitch]="pkg.quota.urlsTotal">
+              <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+              <ng-container *ngSwitchDefault>{{ pkg.quota.urlsTotal }}</ng-container>
+            </ng-container>
+          </td>
+        </tr>
+        <tr>
+          <td>日可创建短链数</td>
+          <td>
+            <ng-container [ngSwitch]="pkg.quota.urlsDaily">
+              <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+              <ng-container *ngSwitchDefault><span>{{ pkg.quota.urlsDaily }}</span></ng-container>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div>
+  <div nz-col [nzSpan]="12">
+    <form nz-form [formGroup]="orderForm">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>套餐方案</nz-form-label>
+        <nz-form-control [nzSpan]="14">
+          <nz-radio-group nzButtonStyle="solid" formControlName="duration">
+            <label nz-radio-button [nzValue]="p.duration" *ngFor="let p of pkg.prices">
+              <span>￥&nbsp;{{ p.current | number : '1.2-2' }}</span>
+              <span>&nbsp;/&nbsp;</span>
+              <span>{{ p.duration }}月</span>
+            </label>
+          </nz-radio-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-label [nzSpan]="6" nzRequired>支付方式</nz-form-label>
+        <nz-form-control [nzSpan]="14">
+          <nz-radio-group nzButtonStyle="solid" formControlName="method">
+            <label nz-radio-button [nzValue]="1"><span nz-icon nzType="alipay" nzTheme="outline"></span></label>
+            <label nz-radio-button [nzValue]="2"><span nz-icon nzType="wechat" nzTheme="outline"></span></label>
+          </nz-radio-group>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-control [nzOffset]="6">
+          <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveOrder()">确认下单</button>
+        </nz-form-control>
+      </nz-form-item>
+    </form>
+  </div>
+</div>

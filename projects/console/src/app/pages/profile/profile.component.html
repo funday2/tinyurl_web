@@ -1,0 +1,28 @@
+<ng-container *ngIf="loaded">
+  <nz-card nzType="inner" nzTitle="基本信息">
+    <nz-descriptions nzBordered>
+      <nz-descriptions-item [nzSpan]="3" nzTitle="登录名">{{ user.username }}</nz-descriptions-item>
+      <nz-descriptions-item [nzSpan]="3" nzTitle="注册日期">{{ user.created_at | date:'yyyy-MM-dd HH:mm:ss' }}</nz-descriptions-item>
+      <nz-descriptions-item [nzSpan]="3" nzTitle="用户ID">{{ user.uid }}</nz-descriptions-item>
+    </nz-descriptions>
+  </nz-card>
+  <br />
+  <nz-card nzType="inner" nzTitle="安全设置">
+    <nz-list nzItemLayout="vertical">
+      <nz-list-item>
+        <nz-list-item-meta>
+          <nz-list-item-meta-avatar>
+            <span nz-icon [nzType]="'check-circle'" [nzTheme]="'twotone'" [nzTwotoneColor]="'#52c41a'"></span>
+          </nz-list-item-meta-avatar>
+          <nz-list-item-meta-title>登录密码</nz-list-item-meta-title>
+          <nz-list-item-meta-description>
+            安全性高的密码可以使帐号更安全。建议您定期更换密码，设置一个包含字母，符号或数字中至少两项且长度超过6位的密码
+          </nz-list-item-meta-description>
+        </nz-list-item-meta>
+        <ul nz-list-item-actions>
+          <nz-list-item-action><a (click)="updatePassword()">修改</a></nz-list-item-action>
+        </ul>
+      </nz-list-item>
+    </nz-list>
+  </nz-card>
+</ng-container>

@@ -1,0 +1,28 @@
+<form nz-form [formGroup]="subLinkForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4" nzRequired>源地址</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl" nzExtra="请输入完整的链接地址, 例如: https://www.exmaple.com">
+      <nz-textarea-count [nzMaxCharacterCount]="512">
+        <textarea nz-input formControlName="url" rows="3"></textarea>
+      </nz-textarea-count>
+    </nz-form-control>
+  </nz-form-item >
+  <ng-template #urlErrorTpl let-control>
+    <ng-container *ngIf="control.hasError('required')">请输入源地址</ng-container>
+    <ng-container *ngIf="control.hasError('invalid')">请输入有效的源地址</ng-container>
+  </ng-template>
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">次数限制</nz-form-label>
+    <nz-form-control [nzSpan]="18" nzExtra="当访问次数达到设定值后链接即停止访问！默认为0不限制访问次数。">
+      <input nz-input name="limit" formControlName="limit" type="number">
+    </nz-form-control>
+  </nz-form-item >
+
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4">时间限制</nz-form-label>
+    <nz-form-control [nzSpan]="18" nzExtra="当访问时间达到设定值后链接即停止访问！默认为空不限制访问时间。">
+      <input type="datetime-local" nzFormat="yyyy-MM-dd HH:mm:ss" name="end_at" formControlName="end_at">
+    </nz-form-control>
+  </nz-form-item >
+</form>

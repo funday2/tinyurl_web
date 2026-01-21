@@ -1,0 +1,22 @@
+<ng-container *ngIf="loaded">
+  <form nz-form [formGroup]="domainConfigForm">
+    <nz-form-item class="form-item">
+      <nz-form-control>
+        <nz-radio-group nzButtonStyle="solid" formControlName="type">
+          <button nz-radio-button [disabled]="!t.enable" [nzValue]="t.value" nz-tooltip [nzTooltipTitle]="t.enable ? null : t.tips" *ngFor="let t of types">{{ t.label }}</button>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+    <ng-container [ngSwitch]="domainConfigForm.value.type">
+      <ng-container *ngSwitchCase="1">
+        <app-domains ></app-domains>
+      </ng-container>
+      <ng-container *ngSwitchCase="2">
+        <app-backupdomains ></app-backupdomains>
+      </ng-container>
+      <ng-container *ngSwitchCase="3">
+        <app-detectdomainresult ></app-detectdomainresult>
+      </ng-container>
+    </ng-container>
+  </form>
+</ng-container>

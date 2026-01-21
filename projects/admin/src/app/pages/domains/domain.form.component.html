@@ -1,0 +1,48 @@
+<form nz-form [formGroup]="domainForm">
+  <nz-form-item>
+    <nz-form-control>
+      <nz-alert nzType="info" nzMessage="提示" [nzDescription]="domainAddTip" nzShowIcon></nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="domain">域名</nz-form-label>
+    <nz-form-control [nzSpan]="14" [nzErrorTip]="domainErrorTpl">
+      <input nz-input name="domain" formControlName="domain" minlength="4" maxlength="18" type="text" id="domain">
+      <ng-template #domainErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('required')">请填写域名</ng-container>
+        <ng-container *ngIf="control.hasError('invalid')">请填写正确的域名</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item >
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="domain">归属</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <nz-select formControlName="owner" nzAllowClear nzShowSearch nzServerSearch (nzOnSearch)="searchUser($event)">
+        <nz-option nzLabel="系统" [nzValue]="0"></nz-option>
+        <ng-container *ngFor="let u of users">
+          <nz-option *ngIf="!searching" [nzValue]="u.uid" [nzLabel]="u.username"></nz-option>
+        </ng-container>
+        <nz-option *ngIf="searching" nzDisabled nzCustomContent>
+          <span nz-icon nzType="loading" class="loading-icon"></span>
+          加载中...
+        </nz-option>
+      </nz-select>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control [nzSpan]="14" [nzOffset]="6">
+      <label nz-checkbox formControlName="is_need_check">
+        <a [nzTooltipTitle]="showIsNeedCheckFieldDesc()" nzTooltipPlacement="top" nz-tooltip>
+          是否检测域名
+        </a>
+      </label>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control [nzOffset]="6">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveDomain()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

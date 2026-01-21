@@ -1,0 +1,145 @@
+section {
+  min-width: 1260px;
+}
+
+.banner {
+  padding: 150px 360px 0;
+  height: 524px;
+  background: transparent url(../assets/banner-introduction.svg) center no-repeat;
+  border-bottom: var(--main-border-color) 1px solid;
+
+  .title {
+    h2 {
+      color: #000;
+      width: 100%;
+      font-size: 54px;
+      line-height: 70px;
+
+      span {
+        color: #3863d2;
+      }
+    }
+
+    p {
+      color: var(--main-text-color);
+      width: 500px;
+      font-size: 20px;
+      line-height: 32px;
+    }
+  }
+}
+
+.introduction {
+  .title {
+    padding: 100px 360px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    border-bottom: var(--main-border-color) 1px solid;
+
+    div {
+      width: 580px;
+      height: 685px;
+      border-radius: 20px;
+      box-shadow: 0px 4px 20px rgba(56, 99, 210, 0.1);
+      padding: 50px 40px 0;
+
+      h2 {
+        font-size: 40px;
+        line-height: 60px;
+        color: #1e1e1e;
+        width: 100%;
+        font-weight: 600;
+      }
+
+      p {
+        width: 100%;
+        color: #1e1e1e;
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+
+    .title1 {
+      background: transparent url(../assets/introduction-title-1.svg) no-repeat bottom right;
+    }
+
+    .title2 {
+      background: transparent url(../assets/introduction-title-2.svg) no-repeat bottom right;
+    }
+  }
+
+  .prices {
+    padding: 100px 284px;
+  }
+}
+
+@media only screen and (max-width: 1366px) {
+  .banner {
+    padding: 150px 160px 0;
+  }
+
+  .introduction {
+    .title {
+      padding: 100px;
+    }
+
+    .prices {
+      padding: 100px;
+    }
+  }
+}
+
+@media only screen and (max-width: 595px) {
+  section {
+    min-width: fit-content;
+  }
+
+  .banner {
+    padding: 16px;
+    background-position: -1070px 100px;
+
+    .title {
+      h2 {
+        font-size: 32px;
+        text-align: center;
+      }
+
+      p {
+        font-size: 16px;
+        text-align: center;
+        width: auto;
+      }
+    }
+  }
+
+  .introduction {
+    padding: 0;
+
+    .title {
+      padding: 16px;
+      flex-direction: column;
+
+      div {
+        width: auto;
+        padding: 20px 20px 150px;
+        height: auto;
+        margin-bottom: 20px;
+
+        h2 {
+          font-size: 24px;
+          line-height: 32px;
+        }
+
+        p {
+          font-size: 16px;
+          line-height: 24px;
+        }
+      }
+    }
+
+    .prices {
+      display: none;
+    }
+  }
+}

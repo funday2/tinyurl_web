@@ -1,0 +1,9 @@
+<div>
+  <ng-container [ngSwitch]="order.method">
+    <ng-container *ngSwitchCase="2">
+      <p>微信扫一扫付款（元）</p>
+      <p><span nz-typography nzType="warning">{{ (order.price) | number : '1.2-2' }}</span></p>
+      <nz-qrcode [nzValue]="order.data.PayUrl"></nz-qrcode>
+    </ng-container>
+  </ng-container>
+</div>

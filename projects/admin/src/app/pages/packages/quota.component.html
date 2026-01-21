@@ -1,0 +1,26 @@
+<form nz-form [formGroup]="quotaForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">总短链接数</nz-form-label>
+    <nz-form-control [nzSpan]="14" nzExtra="单账号总共可创建短链接数量, -1 为不限制.">
+      <nz-input-number formControlName="urlsTotal" [nzMin]="0" [nzStep]="1"></nz-input-number>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">总可统计短链接数</nz-form-label>
+    <nz-form-control [nzSpan]="14" nzExtra="单账号总共可创建带统计分析功能的短链接数量, -1 为不限制.">
+      <nz-input-number formControlName="urlsTrackable" [nzMin]="0" [nzStep]="1"></nz-input-number>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">日短链接数</nz-form-label>
+    <nz-form-control [nzSpan]="14" nzExtra="单账号每日可创建短链接数量, -1 为不限制.">
+      <nz-input-number formControlName="urlsDaily" [nzMin]="0" [nzStep]="1"></nz-input-number>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">日跳转数</nz-form-label>
+    <nz-form-control [nzSpan]="14" nzExtra="单账号每日链接可跳转次数, -1 为不限制.">
+      <nz-input-number formControlName="jumpsDaily" [nzMin]="0" [nzStep]="1"></nz-input-number>
+    </nz-form-control>
+  </nz-form-item>
+</form>

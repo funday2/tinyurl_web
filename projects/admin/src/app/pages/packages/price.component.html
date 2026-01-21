@@ -1,0 +1,34 @@
+<form nz-form [formGroup]="priceForm">
+  <nz-form-item nzGutter="[8, 0]">
+    <nz-form-control>
+      <button nzType="primary" nz-button (click)="addPrice()">添加价格项</button>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzSpan]="14">
+      <nz-table nzFrontPagination="false" nzSize="small">
+        <ng-container formArrayName='prices'>
+          <ng-container *ngFor="let row of pricesControls.controls; let i = index" [formGroupName]="i">
+            <tr>
+              <td>
+                <nz-form-label>有效期(/月)</nz-form-label>
+              </td>
+              <td>
+                <nz-input-number formControlName="duration" [nzMin]="1" [nzStep]="1"></nz-input-number>
+              </td>
+              <td>
+                <nz-form-label>价格(/元)</nz-form-label>
+              </td>
+              <td>
+                <nz-input-number formControlName="current" [nzMin]="1" [nzStep]="1"></nz-input-number>
+              </td>
+              <td>
+                <button nzType="primary" nz-button (click)="removePrice(i)">删除</button>
+              </td>
+            </tr>
+          </ng-container>
+        </ng-container>
+      </nz-table>
+    </nz-form-control>
+  </nz-form-item>
+</form>

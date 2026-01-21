@@ -1,0 +1,17 @@
+<form nz-form [formGroup]="groupForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzFor="name">分组名称</nz-form-label>
+    <nz-form-control [nzSpan]="14" [nzErrorTip]="nameErrorTpl">
+      <input nz-input name="name" formControlName="gname" minlength="1" maxlength="12" type="text" id="gname">
+      <ng-template #nameErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('required')">请填写分组名称</ng-container>
+        <ng-container *ngIf="control.hasError('invalid')">请填写正确的分组名称</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzOffset]="6">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveGroup()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

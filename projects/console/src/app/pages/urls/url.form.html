@@ -1,0 +1,77 @@
+<ng-container *ngIf="loaded">
+  <form nz-form [formGroup]="urlForm">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4">分组</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-radio-group nzButtonStyle="solid" formControlName="rgroup">
+          <label nz-radio-button [nzValue]="g.value" *ngFor="let g of groups">{{ g.label }}</label>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+    <ng-container *ngIf="permission.customLink">
+      <nz-form-item>
+        <nz-form-label [nzSpan]="4">自定义短链</nz-form-label>
+        <nz-form-control [nzSpan]="18" [nzValidateStatus]="urlForm.controls['path']">
+          <nz-input-group [nzAddOnBefore]="domainsTemplate">
+            <ng-template #domainsTemplate>
+              <nz-select formControlName="domain" class="domain-select">
+                <nz-option nzLabel="系统随机" [nzValue]="0"></nz-option>
+                <nz-option *ngFor="let d of domains" [nzLabel]="d.domain" [nzValue]="d.did"></nz-option>
+              </nz-select>
+            </ng-template>
+            <input formControlName="path" nz-input placeholder="短链接后缀, 留空系统自动生成, 生成后无法修改, 仅支持英文大小写字母和数字" />
+          </nz-input-group>
+        </nz-form-control>
+      </nz-form-item>
+    </ng-container>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired>链接类型</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <nz-radio-group nzButtonStyle="solid" formControlName="type">
+          <button nz-radio-button [disabled]="!t.enable" [nzValue]="t.value" nz-tooltip [nzTooltipTitle]="t.enable ? null : t.tips" *ngFor="let t of types">{{ t.label }}</button>
+        </nz-radio-group>
+      </nz-form-control>
+    </nz-form-item>
+    <ng-container [ngSwitch]="urlType(urlForm.value.type)">
+      <ng-container *ngSwitchCase="1">
+        <url-directlink-form [parentForm]="urlForm" [origin]="url?.origin"></url-directlink-form>
+      </ng-container>
+      <ng-container *ngSwitchCase="2">
+        <url-miniprogram-form [parentForm]="urlForm" [origin]="url?.origin"></url-miniprogram-form>
+      </ng-container>
+      <ng-container *ngSwitchCase="4">
+        <url-smartjump-form [parentForm]="urlForm" [origin]="url?.origin"></url-smartjump-form>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngIf="urlType(urlForm.value.type) !== 2">
+      <nz-form-item>
+        <nz-form-control [nzSpan]="18" [nzOffset]="4">
+          <label nz-checkbox formControlName="wechat_prompt_browser_enable">
+            微信提示浏览器打开
+          </label>
+          <label nz-checkbox formControlName="qq_prompt_browser_enable">
+            QQ提示浏览器打开
+          </label>
+        </nz-form-control>
+      </nz-form-item>
+    </ng-container>
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="analysis">
+          统计分析
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4">备注</nz-form-label>
+      <nz-form-control [nzSpan]="18">
+        <input nz-input name="description" formControlName="description" minlength="2" maxlength="12" type="text">
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzOffset]="4">
+        <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveUrl()">保存</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</ng-container>

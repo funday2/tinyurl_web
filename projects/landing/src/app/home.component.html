@@ -1,0 +1,170 @@
+<app-layout>
+  <section class="banner">
+    <div class="left">
+      <div>
+        <h2>
+          <span>八年老品牌</span>
+          <span>企业级短链接</span>
+        </h2>
+        <dl>
+          <dd>企业/个人用户首选平台</dd>
+          <dd>精准数据统计</dd>
+          <dd>支持单个/批量/API创建</dd>
+          <dd>跳转稳定速度快</dd>
+          <dd>智能跳转</dd>
+          <dd>参数传递</dd>
+          <dd>域名轮询</dd>
+          <dd>活码活链</dd>
+        </dl>
+      </div>
+      <div>
+        <a [routerLink]="['/', 'signup']" externalLink="https://dwz.tuilian.com/#/signup">
+          <span>免费使用</span>
+          <img src="../assets/icon-arrowright.svg" />
+        </a>
+      </div>
+    </div>
+    <div class="right">
+      <img src="../assets/banner.svg" />
+      <dl>
+        <dd>企业/个人用户首选平台</dd>
+        <dd>精准数据统计</dd>
+        <dd>支持单个/批量/API创建</dd>
+        <dd>跳转稳定速度快</dd>
+        <dd>智能跳转</dd>
+        <dd>参数传递</dd>
+        <dd>域名轮询</dd>
+        <dd>活码活链</dd>
+      </dl>
+  </div>
+  </section>
+  <section class="service">
+    <div>
+      <div class="title">
+        <h2>助力企业短链接管理</h2>
+        <p>专为企业/个人用户设计，企业级专线接入、稳定安全无广告、运营推广全程无忧</p>
+      </div>
+      <ul class="service-list">
+        <li>
+          <i class="icon-stability"></i>
+          <h4>企业级，稳定高效</h4>
+          <p>稳定性(SLA)99.9%, 多重链接防护防止链接提示风险, 防广告劫持, API快速接入, 快速投入使用</p>
+        </li>
+        <li>
+          <i class="icon-multifunction"></i>
+          <h4>多功能，简单易用</h4>
+          <p>稳定高并发，多负载节点支持，支持智能访问策略、多种可选套餐,智能过滤虚假流量，节约成本。</p>
+        </li>
+        <li>
+          <i class="icon-expirience"></i>
+          <h4>良好的用户体验</h4>
+          <p>1V1专业技术支持, 独有防误拦截屏蔽, 保障推广内容有效性技术, 独享通道, 安全DNS解析, 可绑定自有域名。</p>
+        </li>
+        <li>
+          <i class="icon-professional"></i>
+          <h4>专业数据分析</h4>
+          <p>无需埋点高级报表-全面展示网址点击数据分析-精准锁定目标人群，全国连通性高，保障全国各地链接打开率。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="management">
+    <div class="left">
+      <div class="title">
+        <h2>管理短链接</h2>
+        <p>成熟的短链接解决方案，营销获客、电商运营、知识社群、市场营销、自媒体、产品运营等全场景应用，提升您对用户的分析与留存</p>
+      </div>
+      <nz-collapse nzAccordion [nzGhost]="true">
+        <nz-collapse-panel [nzHeader]="title1Template" [nzShowArrow]="false">
+          <ng-template #title1Template>
+            <div class="mng-item-title">链接缩短</div>
+          </ng-template>
+          <p>支持单个或批量缩短链接, 支持API接口生成, 支持实时更改原链接地址, 支持二维码, 参数传递, 支持按智能策略生成不同的高级短链接, 支持https协议的短链接, 一次生成, 永久有效</p>
+        </nz-collapse-panel>
+        <nz-collapse-panel [nzHeader]="title2Template" [nzShowArrow]="false" [nzActive]="true">
+          <ng-template #title2Template>
+            <div class="mng-item-title">统计报表</div>
+          </ng-template>
+          <p>支持全面的用户对像分析、访问者IP地址\PV\UV、访问时间、来路URL、地理位置区域分析、访问者的设备终端、访问者浏览器自动识别等等, 精准统计用户画像</p>
+        </nz-collapse-panel>
+        <nz-collapse-panel [nzHeader]="title3Template" [nzShowArrow]="false">
+          <ng-template #title3Template>
+            <div class="mng-item-title">高级功能</div>
+          </ng-template>
+          <p>一个链接多个指向，不同设备访问不同的链接、按比例访问不同的链接、按时间访问不同的链接、按地域访问不同的链接、支持短链接自定义后缀、阅后即焚、密码访问等高级功能。</p>
+        </nz-collapse-panel>
+        <nz-collapse-panel [nzHeader]="title4Template" [nzShowArrow]="false">
+          <ng-template #title4Template>
+            <div class="mng-item-title">企业独立云</div>
+          </ng-template>
+          <p>企业级独立云, 支持定制化方案, 强大的API接入功能, 独享通道, 安全DNS解析, 可绑定自有域名，支持高并发高负载高速稳定跳转，秒级响应，为你解决推广问题</p>
+        </nz-collapse-panel>
+      </nz-collapse>
+    </div>
+    <div class="right">
+      <img src="../assets/management.svg" />
+    </div>
+  </section>
+  <section class="feature">
+    <div class="title">
+      <h2>活码&多网址轮询跳转活码活链</h2>
+      <p>成熟的链接防封机制及多链接轮询智能防封解决方案，提升您推广的时效性和稳定性</p>
+    </div>
+    <div class="main">
+      <div class="left">
+        <nz-carousel nzAutoPlay>
+          <div nz-carousel-content>
+            <img src="../assets/feature.svg" />
+          </div>
+          <div nz-carousel-content>
+            <img src="../assets/ill_02.svg" />
+          </div>
+          <div nz-carousel-content>
+            <img src="../assets/ill_03.svg" />
+          </div>
+          <div nz-carousel-content>
+            <img src="../assets/ill_04.svg" />
+          </div>
+        </nz-carousel>
+      </div>
+      <div class="right">
+        <nz-carousel nzAutoPlay>
+          <div nz-carousel-content>
+            <h4>活码活链</h4>
+            <p>支持二维码活码、图文活码、链接导航活码、名片活码，同时支持多网址跳转轮询活码，入口链接可以按设置的智能跳转和访问规则跳转对应多个落地活码链接。</p>
+          </div>
+          <div nz-carousel-content>
+            <h4>智能跳转规则</h4>
+            <p>多级域名防误拦, 入口链接跳转中转链接再跳转落地链接, 智能跳转, 链接支持随机跳转、顺序跳转、时间跳转、阀值跳转、IP次数跳转、过滤重复、重复循环、直接跳转、遮层跳转、自动跳转。</p>
+          </div>
+          <div nz-carousel-content>
+            <h4>专业防护功能</h4>
+            <p>支持卡片分享功能，支持多层防护，可配合短链接入口防护功能进行智能化的多规则多层跳转及多网址防封轮询跳转，不限落地链接数量，最大化保证链接精准触达用户。</p>
+          </div>
+          <div nz-carousel-content>
+            <h4>专业解决方案</h4>
+            <p>可根椐具体的应用场景, 支持定制化防护方案, 强大的链接跳转规则, 多网址活码轮询跳转, 安全DNS解析, 可绑定自有域名, 支持高并发高负载高速稳定跳转, 秒级响应, 为你解决推广问题</p>
+          </div>
+        </nz-carousel>
+      </div>
+    </div>
+  </section>
+  <section class="brand">
+    <div>
+      <div class="title">
+        <h2>合作方</h2>
+        <p>我们与合作方一起成长，覆盖教培、金融、医美、家装、企服、制造、零售、电商、餐饮等多个领域</p>
+      </div>
+      <ul class="brand-list">
+        <li><img src="assets/peer/01.png" /></li>
+        <li><img src="assets/peer/02.png" /></li>
+        <li><img src="assets/peer/03.png" /></li>
+        <li><img src="assets/peer/04.png" /></li>
+        <li><img src="assets/peer/05.png" /></li>
+        <li><img src="assets/peer/06.png" /></li>
+        <li><img src="assets/peer/07.png" /></li>
+        <li><img src="assets/peer/08.png" /></li>
+      </ul>
+    </div>
+  </section>
+</app-layout>

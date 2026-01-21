@@ -1,0 +1,70 @@
+<ng-container *ngIf="loaded">
+  <form nz-form [formGroup]="robotForm">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4">分组</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip]="serverGroupErrorTpl">
+        <input formControlName="server_group" nz-input placeholder="请输入分组" type="text" />
+        <ng-template #serverGroupErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请输入服务分组</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "service_provider">服务提供商</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip]="serviceProviderErrorTpl">
+        <nz-select formControlName="service_provider" class="service-provider-select">
+          <nz-option *ngFor="let e of serviceProviders" [nzLabel]="e.name" [nzValue]="e.id"></nz-option>
+        </nz-select>
+        <ng-template #serviceProviderErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请选择服务提供商</ng-container>
+          <ng-container *ngIf="control.hasError('invalid')">请选择服务提供商</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "scan_gap">轮询间隔/(秒)</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip]="scanGapErrorTpl">
+        <input formControlName="scan_gap" nz-input type="number" />
+        <ng-template #scanGapErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请输入轮询间隔</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="is_auto">
+          <a [nzTooltipTitle]="showAutoFieldDesc()" nzTooltipPlacement="top" nz-tooltip>
+            是否自动替换
+          </a>
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="is_delete_backup">
+          <a [nzTooltipTitle]="showDeleteBackupFieldDesc()" nzTooltipPlacement="top" nz-tooltip>
+            是否删除备用域名
+          </a>
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+    
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="enable">
+          总开关
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzOffset]="4">
+        <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveRobot()">保存</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</ng-container>

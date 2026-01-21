@@ -1,0 +1,14 @@
+<form nz-form [formGroup]="linkForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="4" nzRequired>源地址</nz-form-label>
+    <nz-form-control [nzSpan]="18" [nzErrorTip]="urlErrorTpl" nzExtra="请输入完整的链接地址, 例如: https://www.exmaple.com">
+      <nz-textarea-count [nzMaxCharacterCount]="1024">
+        <textarea nz-input formControlName="url" rows="6"></textarea>
+      </nz-textarea-count>
+      <ng-template #urlErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('required')">请输入源地址</ng-container>
+        <ng-container *ngIf="control.hasError('invalid')">请输入有效的源地址</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item >
+</form>

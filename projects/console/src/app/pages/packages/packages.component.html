@@ -1,0 +1,207 @@
+<nz-table nzTemplateMode nzBordered="true" nzSize="small">
+  <thead>
+    <tr>
+      <th></th>
+      <th *ngFor="let package of packages">{{ package.pname }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>总可创建短链数(x个)</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.quota.urlsTotal">
+          <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+          <ng-container *ngSwitchDefault><span>{{ package.quota.urlsTotal }}</span></ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>日可创建短链数(x个/天)</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.quota.urlsDaily">
+          <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+          <ng-container *ngSwitchDefault><span>{{ package.quota.urlsDaily }}</span></ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>总可跟踪统计短链数(x个)</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.quota.urlsTrackable">
+          <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+          <ng-container *ngSwitchDefault><span>{{ package.quota.urlsTrackable }}</span></ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>日可跳转次数(x次/天)</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.quota.jumpsDaily">
+          <ng-container *ngSwitchCase="-1"><span>不限</span></ng-container>
+          <ng-container *ngSwitchDefault><span>{{ package.quota.jumpsDaily }}</span></ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>批量缩短</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.bulkCreate">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>链接分组管理</td>
+      <td *ngFor="let package of packages">
+        <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td>修改原链接</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.editLink">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>自定义短链</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.customLink">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>链接参数传递</td>
+      <td *ngFor="let package of packages">
+        <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td>防广告劫持</td>
+      <td *ngFor="let package of packages">
+        <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td>防假量作弊</td>
+      <td *ngFor="let package of packages">
+        <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+      </td>
+    </tr>
+    <tr>
+      <td>开放API接入</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.apiAccess">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>微信小程序链接</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.miniProgram">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>绑定自有域名</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.privateDomain">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td>智能跳转</td>
+      <td *ngFor="let package of packages">
+        <ng-container [ngSwitch]="package.permission.advanceLink">
+          <ng-container *ngSwitchCase="true">
+            <span nz-icon nzType="check" nzTheme="outline" style="color: rgb(82, 196, 26);"></span>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span nz-icon nzType="close" nzTheme="outline" style="color: rgb(255, 77, 79);"></span>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+    <tr>
+      <td></td>
+      <td *ngFor="let package of packages" style="text-align: center;">
+        <ng-container *ngIf="package.purchased">
+          <ng-container *ngIf="package.expiration > 30">
+            <p>
+              <span>{{ package.expired | date:'yyyy-MM-dd' }}</span>
+            </p>
+            <p>
+              <span>{{ package.expiration }}天后过期</span>
+            </p>
+          </ng-container>
+          <ng-container *ngIf="package.expiration <= 30">
+            <p>
+              <span class="expired">{{ package.expired | date:'yyyy-MM-dd' }}</span>
+            </p>
+            <p>
+              <ng-container *ngIf="package.expiration >= 0">
+                <span class="expired">{{ package.expiration }}天后过期</span>
+              </ng-container>
+              <ng-container *ngIf="package.expiration < 0">
+                <span class="expired">已过期</span>
+              </ng-container>
+            </p>
+            <ng-container *ngIf="package?.prices.length > 0">
+              <p *ngFor="let price of package.prices" class="price">
+                <span>￥&nbsp;{{ price.current | number : '1.2-2' }}</span>
+                <span>&nbsp;/&nbsp;</span>
+                <span>{{ price.duration }}月</span>
+              </p>
+              <p><button nz-button nzType="primary" nzBlock (click)="buy(package)">续期</button></p>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="!package.purchased">
+          <ng-container *ngIf="package?.prices.length > 0">
+            <p *ngFor="let price of package.prices" class="price">
+              <span>￥&nbsp;{{ price.current | number : '1.2-2' }}</span>
+              <span>&nbsp;/&nbsp;</span>
+              <span>{{ price.duration }}月</span>
+            </p>
+            <p><button nz-button nzType="primary" nzBlock (click)="buy(package)">升级套餐</button></p>
+          </ng-container>
+        </ng-container>
+      </td>
+    </tr>
+  </tbody>
+</nz-table>

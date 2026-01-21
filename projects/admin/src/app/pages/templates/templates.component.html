@@ -1,0 +1,49 @@
+<nz-card nzTitle="模板列表" [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate>
+    <button nz-button nzType="primary" (click)="newTemplate(null)">
+      <span nz-icon nzType="plus" nzTheme="outline"></span>
+      新建
+    </button>
+  </ng-template>
+  <nz-table #templatesTable nzBordered nzFrontPagination="false" nzSize="small" [nzData]="templates" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th>名称</th>
+        <th>所属用户</th>
+        <th>模版类型</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let template of templatesTable.data;">
+        <td>{{ template.tid }}</td>
+        <td>{{ template.name }}</td>
+        <td>
+          <ng-container *ngIf="template.owner === undefined || template.owner <= 0;else elseUserOwnerBlock">系统</ng-container>
+          <ng-template #elseUserOwnerBlock>{{ template.ownerName }}&nbsp;&nbsp;(ID: {{ template.owner }})</ng-template>
+        </td>
+        <td>
+          <ng-container [ngSwitch]="template.ttype">
+            <ng-container *ngSwitchDefault>普通模版</ng-container>
+            <ng-container *ngSwitchCase="2">原链接参数模版</ng-container>
+            <ng-container *ngSwitchCase="3">密码短链模版</ng-container>
+            <ng-container *ngSwitchCase="4">微信浏览器打开模版</ng-container>
+            <ng-container *ngSwitchCase="5">QQ浏览器打开模版</ng-container>
+            <ng-container *ngSwitchCase="6">代理模版</ng-container>
+          </ng-container>
+        </td>
+        <td>
+          <nz-space nzSize="middle">
+            <a *nzSpaceItem (click)="newTemplate(template)">
+              <span nz-icon nzType="edit" nzTheme="outline"></span>
+            </a>
+            <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteTemplateTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteTemplate(template)">
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </a>
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

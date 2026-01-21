@@ -1,0 +1,99 @@
+<ng-container *ngIf="loaded">
+  <form nz-form [formGroup]="robotForm">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4">分组</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip]="serverGroupErrorTpl">
+        <input formControlName="server_group" nz-input placeholder="请输入分组" type="text" />
+        <ng-template #serverGroupErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请输入服务分组</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "begin_at">开始时间/(小时)</nz-form-label>
+      <nz-form-control [nzSpan]="8">
+        <nz-select formControlName="begin_at">
+          <nz-option nzLabel="00:00" [nzValue]="0"></nz-option>
+          <nz-option nzLabel="01:00" [nzValue]="1"></nz-option>
+          <nz-option nzLabel="02:00" [nzValue]="2"></nz-option>
+          <nz-option nzLabel="03:00" [nzValue]="3"></nz-option>
+          <nz-option nzLabel="04:00" [nzValue]="4"></nz-option>
+          <nz-option nzLabel="05:00" [nzValue]="5"></nz-option>
+          <nz-option nzLabel="06:00" [nzValue]="6"></nz-option>
+          <nz-option nzLabel="07:00" [nzValue]="7"></nz-option>
+          <nz-option nzLabel="08:00" [nzValue]="8"></nz-option>
+          <nz-option nzLabel="09:00" [nzValue]="9"></nz-option>
+          <nz-option nzLabel="10:00" [nzValue]="10"></nz-option>
+          <nz-option nzLabel="11:00" [nzValue]="11"></nz-option>
+          <nz-option nzLabel="12:00" [nzValue]="12"></nz-option>
+          <nz-option nzLabel="13:00" [nzValue]="13"></nz-option>
+          <nz-option nzLabel="14:00" [nzValue]="14"></nz-option>
+          <nz-option nzLabel="15:00" [nzValue]="15"></nz-option>
+          <nz-option nzLabel="16:00" [nzValue]="16"></nz-option>
+          <nz-option nzLabel="17:00" [nzValue]="17"></nz-option>
+          <nz-option nzLabel="18:00" [nzValue]="18"></nz-option>
+          <nz-option nzLabel="19:00" [nzValue]="19"></nz-option>
+          <nz-option nzLabel="20:00" [nzValue]="20"></nz-option>
+          <nz-option nzLabel="21:00" [nzValue]="21"></nz-option>
+          <nz-option nzLabel="22:00" [nzValue]="22"></nz-option>
+          <nz-option nzLabel="23:00" [nzValue]="23"></nz-option>
+        </nz-select>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "frequency">频率/(小时)</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip] = "frequencyErrorTpl">
+        <input formControlName="frequency" nz-input type="number" />
+        <ng-template #frequencyErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请输入策略检测数据的频率,单位(/小时)</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "retention_time">保留时间/(小时)</nz-form-label>
+      <nz-form-control [nzSpan]="8" [nzErrorTip] = "retentionTimeErrorTpl">
+        <input formControlName="retention_time" nz-input type="number" />
+        <ng-template #retentionTimeErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请输入短链接数据的保留时间,单位(/小时)</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "clear_type">删除类型</nz-form-label>
+      <nz-form-control [nzSpan]="8">
+        <nz-input-group>
+          <nz-select formControlName="clear_type">
+            <nz-option nzLabel="只删除未访问" [nzValue]="1"></nz-option>
+            <nz-option nzLabel="只删除已访问" [nzValue]="2"></nz-option>
+            <nz-option nzLabel="不论是否访问" [nzValue]="4"></nz-option>
+          </nz-select>
+        </nz-input-group>
+      </nz-form-control>
+    </nz-form-item>
+    
+    <nz-form-item>
+      <nz-form-label [nzSpan]="4" nzRequired nzFor = "uid">用户ID</nz-form-label>
+      <nz-form-control [nzSpan]="8">
+        <input formControlName="uid" nz-input type="number" />
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzSpan]="18" [nzOffset]="4">
+        <label nz-checkbox formControlName="enable">
+          总开关
+        </label>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-control [nzOffset]="4">
+        <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveRobot()">保存</button>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</ng-container>

@@ -1,0 +1,45 @@
+<auth-layout>
+  <h2>用户登录</h2>
+  <form nz-form [formGroup]="loginForm" (ngSubmit)="doLogin()">
+    <nz-form-item>
+      <nz-form-control>
+        <nz-alert *ngIf="errorMsg.length > 0" nzType="error" [nzMessage]="errorMsg" nzShowIcon></nz-alert>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="usernameErrorTpl">
+        <nz-input-group nzPrefixIcon="user">
+          <input nz-input type="text" formControlName="username" id="username" placeholder="用户名" minlength="4" maxlength="24" />
+        </nz-input-group>
+        <ng-template #usernameErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请填写用户名</ng-container>
+          <ng-container *ngIf="control.hasError('minlength')">请填写正确的用户名</ng-container>
+          <ng-container *ngIf="control.hasError('maxlength')">请填写正确的用户名</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <nz-form-item>
+      <nz-form-control [nzErrorTip]="passwordErrorTpl">
+        <nz-input-group nzPrefixIcon="lock">
+          <input nz-input type="password" formControlName="password" id="password" placeholder="密码" minlength="6" maxlength="32" />
+        </nz-input-group>
+        <ng-template #passwordErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">请填写密码</ng-container>
+          <ng-container *ngIf="control.hasError('minlength')">请填写有效的密码</ng-container>
+          <ng-container *ngIf="control.hasError('maxlength')">请填写有效的密码</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+    <div nz-row>
+      <button nz-button nzType="primary" nzSize="large" class="login-form-button">登录</button>
+    </div>
+    <nz-form-item nz-row>
+      <nz-form-control style="text-align: center;">
+        <label>
+          <span>还未注册? </span>
+        </label>
+        <a [routerLink]="['/', 'signup']" externalLink="https://dwz.tuilian.com/#/signup">免费注册</a>.
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</auth-layout>

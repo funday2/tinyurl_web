@@ -1,0 +1,94 @@
+<nz-card  [nzExtra]="extraTemplate">
+  <ng-template #extraTemplate>
+    <button nz-button nzType="primary" (click)="newDomain(null)">
+      <span nz-icon nzType="plus" nzTheme="outline"></span>
+      新建
+    </button>
+  </ng-template>
+  <!-- begin search -->
+  <table>
+    <tr>
+      <td>
+        <nz-form-label>状态</nz-form-label>
+      </td>
+      <td>
+        <nz-form-control [nzSpan]="18">
+          <nz-select class="group-select" [(ngModel)]="currentStatus" (ngModelChange)="onStatusSelect($event)">
+            <nz-option nzLabel="请选择" [nzValue]="0"></nz-option>
+            <nz-option nzLabel="可用" [nzValue]="1"></nz-option>
+            <nz-option nzLabel="禁用" [nzValue]="2"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </td>
+    </tr>
+  </table>
+  <!-- end search -->
+  <nz-table #domainsTable nzBordered nzFrontPagination="false" nzSize="small" [nzData]="domains" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" (nzPageIndexChange)="pageIndexChanged($event)">
+    <thead>
+      <tr>
+        <th>编号</th>
+        <th (click)="sort('domain')">域名
+          <i *ngIf="sortBy === 'domain'"
+            [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+          </i>
+        </th>
+        <th (click)="sort('owner')">归属
+          <i *ngIf="sortBy === 'owner'"
+            [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+          </i>
+        </th>
+        <th>类型</th>
+        <th>检测</th>
+        <th (click)="sort('using_count')">使用量
+          <i *ngIf="sortBy === 'using_count'"
+            [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+          </i>
+        </th>
+        <th>状态</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let domain of domainsTable.data;">
+        <td>{{ domain.did }}</td>
+        <td>{{ domain.domain }}</td>
+        <td>{{ domain.owner }}</td>
+        <td>
+          <ng-container *ngIf="isSystemType(domain)">系统通用</ng-container>
+          <ng-container *ngIf="isCustomType(domain)">客户自用</ng-container>
+        </td>
+        <td>{{ isNeedCheckDesc(domain) }}</td>
+        <td>{{ domain.using_count }}</td>
+        <td>
+          <ng-container *ngIf="domain.status === 1">正常</ng-container>
+          <ng-container *ngIf="domain.status === 2">已停用</ng-container>
+          <ng-container *ngIf="domain.status === 3">未审核</ng-container>
+        </td>
+        <td>
+          <nz-space nzSize="middle">
+            <ng-container *ngIf="isSystemType(domain)">
+              <a *nzSpaceItem (click)="newDomain(domain)"><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+            </ng-container>
+            <ng-container *ngIf="!isSystemType(domain)">
+              <a *nzSpaceItem disabled><span nz-icon nzType="edit" nzTheme="outline"></span></a>
+            </ng-container>
+            <ng-container *ngIf="domain.status === 1">
+              <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="disableDomainTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="disableDomain(domain)">
+                <span nz-icon nzType="close-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            <ng-container *ngIf="domain.status === 2">
+              <a *nzSpaceItem (click)="enableDomain(domain)">
+                <span nz-icon nzType="check-circle" nzTheme="outline"></span>
+              </a>
+            </ng-container>
+            
+            <a *nzSpaceItem nz-popconfirm [nzPopconfirmTitle]="deleteDomainTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteDomain(domain)">
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </a>
+          </nz-space>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+</nz-card>

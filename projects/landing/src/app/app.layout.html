@@ -1,0 +1,85 @@
+<header>
+  <div class="main">
+    <a [routerLink]="['/']" class="logo">互道推链</a>
+    <ul nz-menu class="nav">
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/']">首页</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'about']">关于我们</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'introduction']">互道推链</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'scenario']">应用场景</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'statistic']">统计报表</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'help']">帮助文档</a></li>
+      <li nz-menu-item nzMatchRouter nzMatchRouterExact><a [routerLink]="['/', 'contact']">联系我们</a></li>
+    </ul>
+    <ul nz-menu class="subnav">
+      <li><a [routerLink]="['/', 'signin']" externalLink="https://dwz.tuilian.com/#/signin">登录</a></li>
+      <li nz-menu-item nzSelected><a [routerLink]="['/', 'signup']" externalLink="https://dwz.tuilian.com/#/signup">免费注册</a></li>
+    </ul>
+    <div class="menu-btn">
+      <span nz-icon nzType="menu-fold" nzTheme="outline"></span>
+    </div>
+  </div>
+</header>
+<content>
+  <ng-content></ng-content>
+  <section class="advertise">
+    <div>
+      <h2>免费体验</h2>
+      <h3>需要稳定长久安全的短链接服务，实时追踪推广效果，清晰用户画像？</h3>
+      <a [routerLink]="['/', 'signup']" externalLink="https://dwz.tuilian.com/#/signin">
+        <span>免费使用</span>
+        <img src="../assets/icon-arrowright-blue.svg" />
+      </a>
+    </div>
+  </section>
+</content>
+<footer>
+  <div class="nav">
+    <dl>
+      <dt><a [routerLink]="['/']" class="logo" >互道推链</a></dt>
+    </dl>
+    <dl>
+      <dt>站点地图</dt>
+      <dd><a [routerLink]="['/', 'signup']" externalLink="https://dwz.tuilian.com/#/signup">注册</a></dd>
+      <dd><a [routerLink]="['/', 'signin']" externalLink="https://dwz.tuilian.com/#/signin">登录</a></dd>
+    </dl>
+    <dl>
+      <dt>平台简介</dt>
+      <dd><a [routerLink]="['/', 'about']">关于我们</a></dd>
+      <dd><a [routerLink]="['/', 'introduction']">互道推链</a></dd>
+    </dl>
+    <dl>
+      <dt>合作伙伴</dt>
+      <dd><a href="https://www.aliyun.com" target="_blank">阿里云安全</a></dd>
+      <dd><a href="https://www.so.com" target="_blank">360安全</a></dd>
+      <dd><a href="https://www.qq.com" target="_blank">QQ安全管家</a></dd>
+      <dd><a href="https://www.baidu.com" target="_blank">百度CDN</a></dd>
+    </dl>
+    <dl>
+      <dt>联系我们</dt>
+      <dd>
+        <a [nzTooltipTitle]="weixinTemplate" nzTooltipPlacement="top" nz-tooltip>客服微信</a>
+        <ng-template #weixinTemplate>
+          <img nz-image width="200px" nzSrc="../assets/kefu.png" />
+        </ng-template>
+      </dd>
+      <dd><a nzTooltipTitle="service@tuilian.com" nzTooltipPlacement="top" nz-tooltip href="mailto:service@tuilian.com">客服邮箱</a></dd>
+      <dd><a nzTooltipTitle="400 691 2998" nzTooltipPlacement="top" nz-tooltip>客服电话</a></dd>
+      <dd>
+        <a [nzTooltipTitle]="gzhTemplate" nzTooltipPlacement="top" nz-tooltip>微信公众号</a>
+        <ng-template #gzhTemplate>
+          <img nz-image width="200px" nzSrc="../assets/gongzhonghao.jpg" />
+        </ng-template>
+      </dd>
+    </dl>
+  </div>
+  <div class="copyright">
+    <p>Copyright&nbsp;&copy;&nbsp;2015-2023 互道推链-企业级短链接服务商</p>
+    <p>
+      <a href="https://www.kancloud.cn/dwz_biz/tuilian_com/3198606" target="_blank">用户协议</a>
+      <span>&nbsp;|&nbsp;</span>
+      <a href="https://www.kancloud.cn/dwz_biz/tuilian_com/3198607" target="_blank">内容管理规范</a>
+      <span>&nbsp;|&nbsp;</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank">京ICP备2023017609号</a>
+    </p>
+  </div>
+</footer>

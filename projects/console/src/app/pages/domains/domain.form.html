@@ -1,0 +1,35 @@
+<form nz-form [formGroup]="domainForm">
+  <nz-form-item>
+    <nz-form-control>
+      <nz-alert nzType="info" nzMessage="提示" [nzDescription]="domainAddTip" nzShowIcon></nz-alert>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="domain">域名</nz-form-label>
+    <nz-form-control [nzSpan]="14" [nzErrorTip]="domainErrorTpl" [nzExtra]="domainTooltip">
+      <input nz-input name="domain" formControlName="domain" minlength="4" maxlength="18" type="text" id="domain">
+      <ng-template #domainErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('required')">请填写域名</ng-container>
+        <ng-container *ngIf="control.hasError('invalid')">请填写正确的域名</ng-container>
+      </ng-template>
+      <ng-template #domainTooltip>
+        您绑定的域名需在工信部备案，否则自定义域名将无法访问。
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzFor="redirection">跳转地址</nz-form-label>
+    <nz-form-control [nzSpan]="14" [nzErrorTip]="redirectionErrorTpl">
+      <input nz-input name="redirection" formControlName="redirection" minlength="10" maxlength="255" type="text"
+        id="redirection">
+      <ng-template #redirectionErrorTpl let-control>
+        <ng-container *ngIf="control.hasError('invalid')">请填写正确的跳转地址</ng-container>
+      </ng-template>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzOffset]="6">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="saveDomain()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>

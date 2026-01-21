@@ -1,0 +1,97 @@
+<ng-container *ngIf="loaded">
+  <nz-card [nzExtra]="extraTemplate">
+    <ng-template #extraTemplate>
+      <button nz-button nzType="primary" nzDanger  nz-popconfirm [nzPopconfirmTitle]="deleteResultTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteResults()" [disabled]="selectedResults.size === 0" [nzLoading]="deleting">
+        <span nz-icon nzType="delete" nzTheme="outline"></span>
+        删除
+      </button>
+    </ng-template>
+    <table>
+      <tr>
+        <td>
+          <nz-form-label>状态</nz-form-label>
+        </td>
+        <td>
+          <nz-form-control [nzSpan]="18">
+            <nz-input-group>
+              <nz-select class="group-select" [(ngModel)]="currentResultType" (ngModelChange)="onResultTypeSelect($event)" >
+                <nz-option nzLabel="全部" [nzValue]="0"></nz-option>
+                <nz-option nzLabel="安全" [nzValue]="1024"></nz-option>
+                <nz-option nzLabel="微信拦截" [nzValue]="1"></nz-option>
+                <nz-option nzLabel="QQ拦截" [nzValue]="2"></nz-option>
+                <nz-option nzLabel="备案异常" [nzValue]="4"></nz-option>
+                <nz-option nzLabel="被墙" [nzValue]="8"></nz-option>
+              </nz-select>
+            </nz-input-group>
+          </nz-form-control>
+        </td>
+      </tr>
+    </table>
+    <nz-table #resultsTable nzBordered nzFrontPagination="false" nzSize="small" class="table-container" [nzData]="results" [nzLoading]="loading" [nzTotal]="total" [nzPageSize]="pageSize" (nzPageIndexChange)="pageIndexChanged($event)">
+      <thead>
+        <tr>
+          <th [nzChecked]="allChecked" [nzIndeterminate]="indeterminate" (nzCheckedChange)="onAllChecked($event)"></th>
+          <th (click)="sort('domain')">域名
+            <i *ngIf="sortBy === 'domain'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th (click)="sort('backup_domain')">备用域名
+            <i *ngIf="sortBy === 'backup_domain'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th (click)="sort('safe_count')">安全次数
+            <i *ngIf="sortBy === 'safe_count'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th (click)="sort('unsafe_count')">不安全次数
+            <i *ngIf="sortBy === 'unsafe_count'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th (click)="sort('result')">检测结果
+            <i *ngIf="sortBy === 'result'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th>检测提示</th>
+          <th (click)="sort('created_at')">创建时间
+            <i *ngIf="sortBy === 'created_at'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th (click)="sort('updated_at')">更新时间
+            <i *ngIf="sortBy === 'updated_at'"
+              [ngClass]="sortOrderAsc ? 'fas fa-sort-amount-up' : 'fas fa-sort-amount-down'">
+            </i>
+          </th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rst of resultsTable.data;">
+          <td [nzChecked]="selectedResults.has(rst.id)" (nzCheckedChange)="onItemChecked(rst.id, $event)"></td>
+          <td>{{ rst.domain }}</td>
+          <td>{{ rst.backup_domain }}</td>
+          <td>{{ rst.safe_count }}</td>
+          <td>{{ rst.unsafe_count }}</td>
+          <td>{{ showDetectResultDesc(rst.result) }}</td>
+          <td>
+            <a [nzTooltipTitle]="rst.error" nzTooltipPlacement="top" nz-tooltip>
+              {{ truncateString(rst.error) }}
+            </a>
+          </td>
+          <td>{{ rst.created_at| date:'yyyy-MM-dd HH:mm:ss' }}</td>
+          <td>{{ rst.updated_at| date:'yyyy-MM-dd HH:mm:ss' }}</td>
+          <td>
+            <a nz-popconfirm [nzPopconfirmTitle]="deleteResultTips" nzPopconfirmPlacement="bottom" (nzOnConfirm)="deleteResult(rst)">
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</ng-container>

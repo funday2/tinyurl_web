@@ -1,0 +1,71 @@
+<form nz-form [formGroup]="packageForm">
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="pname">套餐名称</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <input nz-input formControlName="pname" id="pname" />
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6" nzRequired nzFor="level">套餐级别</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <input nz-input formControlName="level" id="level" type="number" />
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control>
+      <ng-container>
+        <package-quota-form [quotaForm]="quotaForm" [quota]="package?.quota"></package-quota-form>
+      </ng-container>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">套餐权限</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <ng-container>
+        <package-permission-form [permissionForm]="permissionForm" [permission]="package?.permission"></package-permission-form>
+      </ng-container>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-label [nzSpan]="6">套餐价格</nz-form-label>
+    <nz-form-control [nzSpan]="14">
+      <nz-form-item nzGutter="[8, 0]">
+        <nz-form-control>
+          <button nzType="primary" nz-button (click)="addPrice()">添加价格项</button>
+        </nz-form-control>
+      </nz-form-item>
+      <nz-form-item>
+        <nz-form-control>
+          <nz-table nzFrontPagination="false" nzSize="small">
+            <ng-container formArrayName='prices'>
+              <ng-container *ngFor="let row of pricesControls.controls; let i = index" [formGroupName]="i">
+                <tr>
+                  <td>
+                    <nz-form-label>有效期(/月)</nz-form-label>
+                  </td>
+                  <td>
+                    <nz-input-number formControlName="duration" [nzMin]="1" [nzStep]="1"></nz-input-number>
+                  </td>
+                  <td>
+                    <nz-form-label>价格(/元)</nz-form-label>
+                  </td>
+                  <td>
+                    <nz-input-number formControlName="current" [nzMin]="1" [nzStep]="1"></nz-input-number>
+                  </td>
+                  <td>
+                    <button nzType="primary" nz-button (click)="removePrice(i)">删除</button>
+                  </td>
+                </tr>
+              </ng-container>
+            </ng-container>
+          </nz-table>
+        </nz-form-control>
+      </nz-form-item>
+    </nz-form-control>
+  </nz-form-item>
+  <nz-form-item>
+    <nz-form-control [nzOffset]="6">
+      <button nz-button nzType="primary" [nzLoading]="loading" (click)="savePackage()">保存</button>
+    </nz-form-control>
+  </nz-form-item>
+</form>
