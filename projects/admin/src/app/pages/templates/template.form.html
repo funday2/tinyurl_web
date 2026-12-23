@@ -18,6 +18,7 @@
         <nz-option nzLabel="微信浏览器打开模版" [nzValue]="4"></nz-option>
         <nz-option nzLabel="QQ浏览器打开模版" [nzValue]="5"></nz-option>
         <nz-option nzLabel="代理模版" [nzValue]="6"></nz-option>
+        <nz-option nzLabel="域名模版" [nzValue]="7"></nz-option>
       </nz-select>
     </nz-form-control>
   </nz-form-item>
@@ -39,8 +40,8 @@
   <nz-form-item>
     <nz-form-label [nzSpan]="6" nzRequired>模板内容</nz-form-label>
     <nz-form-control [nzSpan]="14" nzHasFeedback>
-      <nz-textarea-count [nzMaxCharacterCount]="2000">
-        <textarea formControlName="content" nz-input rows="8"></textarea>
+      <nz-textarea-count>
+        <textarea formControlName="content" nz-input rows="20"></textarea>
       </nz-textarea-count>
     </nz-form-control>
   </nz-form-item>
